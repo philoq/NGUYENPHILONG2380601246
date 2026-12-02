@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),path=require('node:path');
+const load=require('./load-planner-module.cjs');
+const {activitySummary,calendarActivityNotes,travellerNotes,planningPlaceLabel}=load(path.join(__dirname,'../travel_planner_web/src/lib/activityNotes.ts'));
+const long='Tham quan hồ. Nếu mưa, nên mang áo mưa. Ghi chú chi tiết thêm.\nKiểm tra KG khi lưu: Giờ chưa rõ; quyền tham quan chưa rõ; hoạt động chưa rõ; giá chưa rõ; tuyến chưa rõ. Chưa đủ bằng chứng. Lưu ý nguồn tham khảo, chưa xác minh ngày đi: Cơ sở tạm dừng tiếp đón.\nĐiều kiện thực hiện: Cần về khách sạn lúc 11:00.';
+assert.equal(activitySummary(long),'Tham quan hồ. Nếu mưa, nên mang áo mưa.');
+const compact=calendarActivityNotes(long);assert.ok(!compact.includes('Chưa đủ bằng chứng.'));assert.match(compact,/tạm dừng tiếp đón/);assert.match(compact,/Cần về khách sạn lúc 11:00/);assert.match(compact,/chưa xác định/);
+assert.match(calendarActivityNotes('Kiểm tra KG khi lưu: Giờ không phù hợp; giá chưa rõ.'),/không phù hợp/);
+assert.equal(activitySummary(null),'');
+const duplicated='Nơi đến: Bến xe liên tỉnh Đà Lạt — 01 Tô Hiến Thành, 01 Tô Hiến Thành, Đà Lạt, Lâm Đồng. Dự phòng 60 phút.';
+assert.equal(travellerNotes(duplicated),'Nơi đến: Bến xe liên tỉnh Đà Lạt — 01 Tô Hiến Thành, Đà Lạt, Lâm Đồng. Dự phòng 60 phút.');
+assert.equal(travellerNotes('Nơi đến: Bến xe — 01 Tô Hiến Thành, 02 Tô Hiến Thành, Đà Lạt.'),'Nơi đến: Bến xe — 01 Tô Hiến Thành, 02 Tô Hiến Thành, Đà Lạt.');
+assert.equal(planningPlaceLabel('Bến xe — 01 Tô Hiến Thành','01 Tô Hiến Thành, Đà Lạt'),'Bến xe · 01 Tô Hiến Thành, Đà Lạt');
+assert.equal(planningPlaceLabel('Khách sạn — 3/9 Đường 3/4','3/90 Đường 3/4, Đà Lạt'),'Khách sạn — 3/9 Đường 3/4 · 3/90 Đường 3/4, Đà Lạt');
+assert.equal(planningPlaceLabel('Bến xe — 01 Tô Hiến Thành, Đà Lạt','01 Tô Hiến Thành, Đà Lạt'),'Bến xe — 01 Tô Hiến Thành, Đà Lạt');
+assert.match(travellerNotes('Gồm thêm 13 phút làm tròn/đệm chuyển tiếp.'),/13 phút/);
+console.log('PASS: concise complete-sentence summary, preserved conditions/source cautions, invalid checks and full-note availability.');

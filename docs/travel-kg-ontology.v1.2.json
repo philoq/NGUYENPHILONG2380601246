@@ -1,0 +1,2028 @@
+{
+  "schemaVersion": "1.2.0",
+  "status": "pricing-contract-kg4-3-stage1",
+  "date": "2026-10-26",
+  "referenceDocument": "THIET-KE-DO-THI-TRI-THUC-DU-LICH.md",
+  "semantics": {
+    "cardinality": "Counts apply per canonical entity, declared context and valid-time slice, not over entire history. null maximum means unbounded. Deferred minimum constraints apply when publishing a complete object.",
+    "direction": "All links are directed. Symmetric meaning is implemented explicitly; do not infer route reversibility.",
+    "projection": "Business links are derived from eligible assertions. Candidate matches are never public identity links.",
+    "validation": "Core and KG-4.1 typed payloads enforced by EF validators and SQL constraints. Publication and evaluation are separate; unknown never passes verification.",
+    "privateBoundary": "Private nodes require owner/group authorization on every traversal; no shared embeddings or crawler exports.",
+    "visibilityDefaults": "Node and relation visibility are defaults, not a replacement for record-level authorization. Data derived from private coordinates, requests or documents inherits the stricter access scope unless separately established as permitted public data.",
+    "requiredPropertySemantics": "coreProfile.propertyContracts fixes concrete field types and nullability for implemented business types. Other node properties remain reserved until their implementation phase.",
+    "sourceRights": "Unknown permission is not permission. Fetch, raw retention, fact storage, display, embedding, model inference and training have separate policy decisions."
+  },
+  "coreProfile": {
+    "release": "KG-4.3.1",
+    "businessTypes": [
+      "PriceOffer",
+      "EligibilityRule"
+    ],
+    "relationshipPredicates": [
+      "PRICED_BY",
+      "HAS_ELIGIBILITY"
+    ],
+    "publicationEnabled": false,
+    "propertyContracts": {
+      "Place": {
+        "placeKind": "required enum: attraction|transport",
+        "lifecycle": "required enum: active|retired|merged"
+      },
+      "BusinessBranch": {
+        "branchKind": "required enum: cafe|restaurant|hotel|lodging",
+        "lifecycle": "required enum: active|retired|merged"
+      },
+      "NameVariant": {
+        "text": "required string 1..255",
+        "normalizedText": "required string 1..255; not globally unique",
+        "language": "required string <=20; und when unknown",
+        "nameKind": "required enum: primary|alias"
+      },
+      "Address": {
+        "displayText": "required string 1..500",
+        "houseNumber": "nullable string <=40; preserve slash and letters",
+        "street": "nullable string <=200",
+        "language": "required string <=20; und when unknown"
+      },
+      "GeoPosition": {
+        "latitude": "required finite number [-90,90]",
+        "longitude": "required finite number [-180,180]",
+        "crs": "required enum: EPSG:4326",
+        "role": "required enum: point|centroid|viewpoint|entrance|parking",
+        "accuracyMeters": "nullable finite number >=0; null means unknown"
+      },
+      "AccessPoint": {
+        "accessKind": "required enum: unknown|entrance|exit|parking|boarding|dropoff",
+        "status": "required enum: unknown|documented",
+        "mode": "required enum: unknown|car|motorbike|foot"
+      },
+      "OpeningSchedule": {
+        "pattern": "unknown|weekly|always_open|closed",
+        "timezone": "required IANA timezone, resolvable on host",
+        "windows": "typed child rows; weekday 0..6; minutes [start,end), end may cross midnight",
+        "serviceScope": "required string <=80",
+        "windowCount": "integer 0..100, derived and sealed at creation; weekly requires >0; evidence use requires all child rows"
+      },
+      "ScheduleException": {
+        "windows": "typed child rows, no weekday",
+        "exceptionKind": "closed|custom",
+        "localDate": "required date",
+        "priority": "integer 0..1000",
+        "windowCount": "integer 0..100, derived and sealed at creation; custom requires >0"
+      },
+      "AdmissionPolicy": {
+        "visitorAccess": "unknown|allowed|restricted|not_allowed",
+        "serviceScope": "required <=80",
+        "conditions": "nullable <=1000, restricted is not automatic permission"
+      },
+      "PriceOffer": {
+        "chargeUnit": "per_person|per_group|per_room_per_night|per_vehicle|per_trip",
+        "tax": "unknown|included|excluded",
+        "upperAmount": "only required for range",
+        "item": "required <=160",
+        "inclusions": "required <=1000",
+        "currencyCode": "ISO 4217 code from implemented allowlist VND|USD|EUR",
+        "basis": "listed|quote|planning_estimate",
+        "mandatory": "nullable boolean, null means unknown",
+        "priceKind": "exact|range|from|estimate",
+        "category": "unknown|all|adult|child",
+        "amount": "decimal(18,2) >=0",
+        "pricingTerms": "Required immutable typed KgPriceTerms and sealed KgPriceComponents; new price and terms created atomically. Missing terms never eligible for calculation."
+      },
+      "EligibilityRule": {
+        "heightCm": "nullable inclusive integer bounds 0..300",
+        "ruleVersion": "required <=30",
+        "missingInputs": "unknown, never assume child or group eligibility",
+        "age": "nullable inclusive integer bounds 0..150",
+        "party": "nullable inclusive integer bounds 1..10000"
+      },
+      "OperationalStatusObservation": {
+        "observedAt": "required UTC instant",
+        "status": "unknown|operating|temporarily_closed|permanently_closed"
+      },
+      "TravelMode": {
+        "mode": "car|motorbike|foot",
+        "profileVersion": "required <=100"
+      },
+      "RouteEstimate": {
+        "status": "routed|no_route|timeout|unknown",
+        "provider": "required <=80",
+        "trafficContext": "unknown|static|live",
+        "profileVersion": "required <=100, match TravelMode",
+        "metrics": "nullable nonnegative finite SI units, routed requires all",
+        "direction": "ROUTE_FROM and ROUTE_TO each exactly one, USING_MODE exactly one on creation",
+        "components": "raw seconds and buffer seconds separate",
+        "positions": "required FK to immutable GeoPosition for both endpoints",
+        "dataVersion": "nullable <=160; null means unknown",
+        "checkedAt": "required UTC instant"
+      },
+      "PriceTerms": {
+        "scopeEntityId": "Required existing Place or BusinessBranch canonical ID; PRICED_BY subject must match",
+        "itemKey": "Stable lowercase ASCII key 1..100 scoped to canonical supplier; service:<key> is atomic, package:<key> is a flat bundle",
+        "serviceScope": "Required lowercase ASCII scope key 1..100",
+        "eligibilityState": "unknown|unrestricted|rules; rules requires sealed 1..100 HAS_ELIGIBILITY links; absence is not unrestricted",
+        "componentsState": "unknown|complete; complete describes only this offer, not all costs of a trip",
+        "feesState": "unknown|complete; tax is separately declared on PriceOffer",
+        "quantityBasis": "unknown|person|group|room_night|vehicle|trip; must agree with ChargeUnit",
+        "capacity": "nullable integer 1..10000; unknown is not unlimited",
+        "alternativeKey": "nullable stable key for mutually exclusive options, not automatic selection",
+        "usePeriod": "nullable local dates [UseFrom,UseUntil); missing boundary remains unknown",
+        "bookingPeriod": "nullable UTC [BookingFrom,BookingUntil), separate from price assertion validity and source check",
+        "timezone": "required IANA",
+        "componentCount": "sealed 0..100; included/excluded/required_extra atomic service:<key> rows with integer quantities 1..10000; package references, self references and nested bundles rejected; service items cannot contain included rows",
+        "eligibilityCount": "sealed 0..100; AND of supported inclusive rules; unsupported conditions remain unknown"
+      }
+    },
+    "scalarPredicates": []
+  },
+  "commonEntityProperties": [
+    "entityId",
+    "entityType",
+    "schemaVersion",
+    "createdAt"
+  ],
+  "nodes": [
+    {
+      "type": "Place",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "placeKind",
+        "lifecycle"
+      ]
+    },
+    {
+      "type": "BusinessBranch",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "branchKind",
+        "lifecycle"
+      ]
+    },
+    {
+      "type": "Organization",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "publicName"
+      ]
+    },
+    {
+      "type": "Brand",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "preferredLabel"
+      ]
+    },
+    {
+      "type": "GeographicArea",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "areaKind",
+        "version"
+      ]
+    },
+    {
+      "type": "DestinationArea",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "label",
+        "membershipRuleVersion"
+      ]
+    },
+    {
+      "type": "PlanningZone",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "zoneVersion"
+      ]
+    },
+    {
+      "type": "Address",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "displayText",
+        "language"
+      ]
+    },
+    {
+      "type": "GeoPosition",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "latitude",
+        "longitude",
+        "crs",
+        "role"
+      ]
+    },
+    {
+      "type": "AccessPoint",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "accessKind",
+        "status"
+      ]
+    },
+    {
+      "type": "ExternalIdentifier",
+      "group": "identity",
+      "visibility": "control",
+      "requiredProperties": [
+        "provider",
+        "externalId",
+        "mappingRole"
+      ]
+    },
+    {
+      "type": "NameVariant",
+      "group": "identity",
+      "visibility": "public",
+      "requiredProperties": [
+        "text",
+        "language",
+        "nameKind"
+      ]
+    },
+    {
+      "type": "Category",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "taxonomyVersion",
+        "code"
+      ]
+    },
+    {
+      "type": "ActivityType",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "code"
+      ]
+    },
+    {
+      "type": "ActivityOffering",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "offeringKind",
+        "availabilityState"
+      ]
+    },
+    {
+      "type": "AmenityType",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "code"
+      ]
+    },
+    {
+      "type": "CuisineType",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "code"
+      ]
+    },
+    {
+      "type": "SuitabilityAssessment",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "need",
+        "value",
+        "method"
+      ]
+    },
+    {
+      "type": "VisitDurationEstimate",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "minSeconds",
+        "typicalSeconds",
+        "maxSeconds",
+        "method"
+      ]
+    },
+    {
+      "type": "OpeningSchedule",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "timezone",
+        "serviceScope"
+      ]
+    },
+    {
+      "type": "ScheduleException",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "exceptionKind",
+        "priority"
+      ]
+    },
+    {
+      "type": "AdmissionPolicy",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "serviceScope"
+      ]
+    },
+    {
+      "type": "PriceOffer",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "item",
+        "currencyCode",
+        "chargeUnit",
+        "priceKind"
+      ]
+    },
+    {
+      "type": "EligibilityRule",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "ruleVersion"
+      ]
+    },
+    {
+      "type": "BookingPolicy",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "policyVersion"
+      ]
+    },
+    {
+      "type": "StayPolicy",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "policyVersion"
+      ]
+    },
+    {
+      "type": "LodgingUnitType",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "unitKind",
+        "capacity"
+      ]
+    },
+    {
+      "type": "OperationalStatusObservation",
+      "group": "operations",
+      "visibility": "public",
+      "requiredProperties": [
+        "status",
+        "observedAt"
+      ]
+    },
+    {
+      "type": "TravelMode",
+      "group": "dynamic",
+      "visibility": "public",
+      "requiredProperties": [
+        "mode",
+        "profileVersion"
+      ]
+    },
+    {
+      "type": "RouteEstimate",
+      "group": "dynamic",
+      "visibility": "public",
+      "requiredProperties": [
+        "status",
+        "provider",
+        "profileVersion",
+        "checkedAt",
+        "trafficContext"
+      ]
+    },
+    {
+      "type": "TransferEstimate",
+      "group": "dynamic",
+      "visibility": "public",
+      "requiredProperties": [
+        "transferKind",
+        "method"
+      ]
+    },
+    {
+      "type": "WeatherObservation",
+      "group": "dynamic",
+      "visibility": "public",
+      "requiredProperties": [
+        "observationKind",
+        "issuedAt",
+        "validAt",
+        "provider"
+      ]
+    },
+    {
+      "type": "Advisory",
+      "group": "dynamic",
+      "visibility": "public",
+      "requiredProperties": [
+        "severity",
+        "topic"
+      ]
+    },
+    {
+      "type": "ConditionRule",
+      "group": "dynamic",
+      "visibility": "control",
+      "requiredProperties": [
+        "ruleVersion",
+        "inputSchema",
+        "expression"
+      ]
+    },
+    {
+      "type": "Source",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "publisher",
+        "sourceType"
+      ]
+    },
+    {
+      "type": "SourcePolicy",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "policyVersion",
+        "allowedActions",
+        "reviewedAt"
+      ]
+    },
+    {
+      "type": "SourceDocument",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "sourceId",
+        "canonicalUrl",
+        "locale"
+      ]
+    },
+    {
+      "type": "DocumentVersion",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "documentId",
+        "fetchedAt",
+        "status"
+      ]
+    },
+    {
+      "type": "EvidenceFragment",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "documentVersionId",
+        "locator"
+      ]
+    },
+    {
+      "type": "FactAssertion",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "subjectId",
+        "predicateCode",
+        "reviewState",
+        "knowledgeClass",
+        "recordedAt",
+        "policyVersion"
+      ]
+    },
+    {
+      "type": "ExtractionRun",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "parserVersion",
+        "schemaVersion",
+        "extractedAt"
+      ]
+    },
+    {
+      "type": "EntityMatchCandidate",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "methodVersion",
+        "decision"
+      ]
+    },
+    {
+      "type": "DataProposal",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "submitterId",
+        "payloadVersion",
+        "status"
+      ]
+    },
+    {
+      "type": "ConflictSet",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "contextKey",
+        "status"
+      ]
+    },
+    {
+      "type": "ReviewDecision",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "actorId",
+        "action",
+        "policyVersion",
+        "decidedAt"
+      ]
+    },
+    {
+      "type": "DataImportJob",
+      "group": "provenance",
+      "visibility": "control",
+      "requiredProperties": [
+        "configVersion",
+        "status",
+        "idempotencyKey"
+      ]
+    },
+    {
+      "type": "TripRequest",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "ownerId",
+        "startDate",
+        "endDate",
+        "destinationId"
+      ]
+    },
+    {
+      "type": "PartyRequirement",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "ownerId",
+        "requirementType"
+      ]
+    },
+    {
+      "type": "ScheduledActivity",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "tripId",
+        "activityType",
+        "startTime"
+      ]
+    },
+    {
+      "type": "TravelLeg",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "tripId",
+        "status"
+      ]
+    },
+    {
+      "type": "PlanSnapshot",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "tripId",
+        "graphVersion",
+        "ruleVersion",
+        "generatedAt"
+      ]
+    },
+    {
+      "type": "Booking",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "ownerId",
+        "bookingId"
+      ]
+    },
+    {
+      "type": "Availability",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "scope",
+        "checkedAt"
+      ]
+    },
+    {
+      "type": "Quote",
+      "group": "private",
+      "visibility": "private",
+      "requiredProperties": [
+        "scope",
+        "issuedAt"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "type": "PART_OF_PLACE",
+      "from": [
+        "Place"
+      ],
+      "to": [
+        "Place"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "LOCATED_IN",
+      "from": [
+        "Place"
+      ],
+      "to": [
+        "GeographicArea"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "areaVersion"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "AREA_PART_OF",
+      "from": [
+        "GeographicArea"
+      ],
+      "to": [
+        "GeographicArea"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "areaVersion"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "AREA_SUCCEEDED_BY",
+      "from": [
+        "GeographicArea"
+      ],
+      "to": [
+        "GeographicArea"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "transitionKind"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "IN_DESTINATION",
+      "from": [
+        "Place"
+      ],
+      "to": [
+        "DestinationArea"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "membershipMethod",
+        "ruleVersion"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "IN_PLANNING_ZONE",
+      "from": [
+        "Place"
+      ],
+      "to": [
+        "PlanningZone"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "zoneVersion"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "OPERATES_AT",
+      "from": [
+        "BusinessBranch"
+      ],
+      "to": [
+        "Place"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "operationRole"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "OPERATED_BY",
+      "from": [
+        "BusinessBranch"
+      ],
+      "to": [
+        "Organization"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "operatorRole"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "BRANDED_AS",
+      "from": [
+        "BusinessBranch"
+      ],
+      "to": [
+        "Brand"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_ADDRESS",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "AccessPoint"
+      ],
+      "to": [
+        "Address"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "addressRole"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "ADDRESS_IN",
+      "from": [
+        "Address"
+      ],
+      "to": [
+        "GeographicArea"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "addressComponentRole",
+        "areaVersion"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_POSITION",
+      "from": [
+        "Place",
+        "AccessPoint"
+      ],
+      "to": [
+        "GeoPosition"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "positionRole"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_ACCESS_POINT",
+      "from": [
+        "Place"
+      ],
+      "to": [
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": 1
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "SERVES_PLACE",
+      "from": [
+        "AccessPoint"
+      ],
+      "to": [
+        "Place"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "accessRole",
+        "mode"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "SERVES_BRANCH",
+      "from": [
+        "AccessPoint"
+      ],
+      "to": [
+        "BusinessBranch"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "accessRole"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "CONNECTS_ACCESS",
+      "from": [
+        "AccessPoint"
+      ],
+      "to": [
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "mode",
+        "permissionContext"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "IDENTIFIED_BY",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "to": [
+        "ExternalIdentifier"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "mappingRole"
+      ],
+      "visibility": "control"
+    },
+    {
+      "type": "NAMED_AS",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "to": [
+        "NameVariant"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "language",
+        "nameKind"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "CANDIDATE_SAME_AS",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "methodVersion"
+      ],
+      "visibility": "control"
+    },
+    {
+      "type": "CONFIRMED_SAME_AS",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "reviewDecisionId"
+      ],
+      "visibility": "control"
+    },
+    {
+      "type": "DISTINCT_FROM",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "reviewDecisionId"
+      ],
+      "visibility": "control"
+    },
+    {
+      "type": "CLASSIFIED_AS",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "ActivityOffering"
+      ],
+      "to": [
+        "Category"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "taxonomyVersion"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "OFFERS_ACTIVITY",
+      "from": [
+        "Place",
+        "BusinessBranch"
+      ],
+      "to": [
+        "ActivityOffering"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "OF_ACTIVITY_TYPE",
+      "from": [
+        "ActivityOffering"
+      ],
+      "to": [
+        "ActivityType"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_AMENITY",
+      "from": [
+        "Place",
+        "BusinessBranch"
+      ],
+      "to": [
+        "AmenityType"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "presence",
+        "scope"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "SERVES_CUISINE",
+      "from": [
+        "BusinessBranch"
+      ],
+      "to": [
+        "CuisineType"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_VISIT_DURATION",
+      "from": [
+        "Place",
+        "ActivityOffering"
+      ],
+      "to": [
+        "VisitDurationEstimate"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "pace",
+        "activityScope"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_OPENING_SCHEDULE",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "ActivityOffering"
+      ],
+      "to": [
+        "OpeningSchedule"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "serviceScope"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_SCHEDULE_EXCEPTION",
+      "from": [
+        "OpeningSchedule"
+      ],
+      "to": [
+        "ScheduleException"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "calendarScope"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_ADMISSION_POLICY",
+      "from": [
+        "Place",
+        "ActivityOffering"
+      ],
+      "to": [
+        "AdmissionPolicy"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "serviceScope"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "PRICED_BY",
+      "from": [
+        "Place",
+        "ActivityOffering",
+        "BusinessBranch",
+        "LodgingUnitType"
+      ],
+      "to": [
+        "PriceOffer"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "priceContext"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_ELIGIBILITY",
+      "from": [
+        "PriceOffer",
+        "AdmissionPolicy",
+        "ActivityOffering"
+      ],
+      "to": [
+        "EligibilityRule"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_BOOKING_POLICY",
+      "from": [
+        "ActivityOffering",
+        "BusinessBranch"
+      ],
+      "to": [
+        "BookingPolicy"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_STAY_POLICY",
+      "from": [
+        "BusinessBranch"
+      ],
+      "to": [
+        "StayPolicy"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_UNIT_TYPE",
+      "from": [
+        "BusinessBranch"
+      ],
+      "to": [
+        "LodgingUnitType"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "HAS_OPERATIONAL_STATUS",
+      "from": [
+        "Place",
+        "BusinessBranch",
+        "ActivityOffering"
+      ],
+      "to": [
+        "OperationalStatusObservation"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "ASSESSED_FOR",
+      "from": [
+        "SuitabilityAssessment"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "ActivityOffering"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "need"
+      ],
+      "visibility": "public"
+    },
+    {
+      "type": "ROUTE_FROM",
+      "from": [
+        "RouteEstimate"
+      ],
+      "to": [
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "ROUTE_TO",
+      "from": [
+        "RouteEstimate"
+      ],
+      "to": [
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "USING_MODE",
+      "from": [
+        "RouteEstimate",
+        "TransferEstimate"
+      ],
+      "to": [
+        "TravelMode"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "TRANSFER_FROM",
+      "from": [
+        "TransferEstimate"
+      ],
+      "to": [
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "TRANSFER_TO",
+      "from": [
+        "TransferEstimate"
+      ],
+      "to": [
+        "AccessPoint"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "WEATHER_FOR",
+      "from": [
+        "WeatherObservation"
+      ],
+      "to": [
+        "GeographicArea",
+        "GeoPosition"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "ADVISORY_FOR",
+      "from": [
+        "Advisory"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "ActivityOffering",
+        "GeographicArea"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "APPLIES_WHEN",
+      "from": [
+        "Advisory",
+        "EligibilityRule",
+        "BookingPolicy"
+      ],
+      "to": [
+        "ConditionRule"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "public"
+    },
+    {
+      "type": "ASSERTION_SUBJECT",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "PlanningZone",
+        "Address",
+        "GeoPosition",
+        "AccessPoint",
+        "ExternalIdentifier",
+        "NameVariant",
+        "Category",
+        "ActivityType",
+        "ActivityOffering",
+        "AmenityType",
+        "CuisineType",
+        "SuitabilityAssessment",
+        "VisitDurationEstimate",
+        "OpeningSchedule",
+        "ScheduleException",
+        "AdmissionPolicy",
+        "PriceOffer",
+        "EligibilityRule",
+        "BookingPolicy",
+        "StayPolicy",
+        "LodgingUnitType",
+        "OperationalStatusObservation",
+        "TravelMode",
+        "RouteEstimate",
+        "TransferEstimate",
+        "WeatherObservation",
+        "Advisory",
+        "ConditionRule"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "ASSERTION_OBJECT",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "Organization",
+        "Brand",
+        "GeographicArea",
+        "DestinationArea",
+        "PlanningZone",
+        "Address",
+        "GeoPosition",
+        "AccessPoint",
+        "ExternalIdentifier",
+        "NameVariant",
+        "Category",
+        "ActivityType",
+        "ActivityOffering",
+        "AmenityType",
+        "CuisineType",
+        "SuitabilityAssessment",
+        "VisitDurationEstimate",
+        "OpeningSchedule",
+        "ScheduleException",
+        "AdmissionPolicy",
+        "PriceOffer",
+        "EligibilityRule",
+        "BookingPolicy",
+        "StayPolicy",
+        "LodgingUnitType",
+        "OperationalStatusObservation",
+        "TravelMode",
+        "RouteEstimate",
+        "TransferEstimate",
+        "WeatherObservation",
+        "Advisory",
+        "ConditionRule"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "SUPPORTED_BY",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "EvidenceFragment"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "REFUTED_BY",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "EvidenceFragment"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "FRAGMENT_OF",
+      "from": [
+        "EvidenceFragment"
+      ],
+      "to": [
+        "DocumentVersion"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "VERSION_OF",
+      "from": [
+        "DocumentVersion"
+      ],
+      "to": [
+        "SourceDocument"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "from": [
+        "SourceDocument"
+      ],
+      "to": [
+        "Source"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "GOVERNED_BY",
+      "from": [
+        "Source"
+      ],
+      "to": [
+        "SourcePolicy"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "actionScope"
+      ],
+      "visibility": "control"
+    },
+    {
+      "type": "EXTRACTED_IN",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "ExtractionRun"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "DERIVED_FROM",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "FactAssertion"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [
+        "derivationRuleVersion"
+      ],
+      "visibility": "control"
+    },
+    {
+      "type": "SUPERSEDES",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "FactAssertion"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "MEMBER_OF_CONFLICT",
+      "from": [
+        "FactAssertion"
+      ],
+      "to": [
+        "ConflictSet"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "DECIDES_ON",
+      "from": [
+        "ReviewDecision"
+      ],
+      "to": [
+        "FactAssertion",
+        "EntityMatchCandidate",
+        "DataProposal"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "PRODUCED_BY_JOB",
+      "from": [
+        "DocumentVersion",
+        "ExtractionRun"
+      ],
+      "to": [
+        "DataImportJob"
+      ],
+      "cardinality": {
+        "outMin": 1,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "control"
+    },
+    {
+      "type": "HAS_ACTIVITY",
+      "from": [
+        "TripRequest"
+      ],
+      "to": [
+        "ScheduledActivity"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": 1
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    },
+    {
+      "type": "HAS_REQUIREMENT",
+      "from": [
+        "TripRequest"
+      ],
+      "to": [
+        "PartyRequirement"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": 1
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    },
+    {
+      "type": "HAS_PLAN_SNAPSHOT",
+      "from": [
+        "TripRequest"
+      ],
+      "to": [
+        "PlanSnapshot"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": 1
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    },
+    {
+      "type": "ACTIVITY_AT",
+      "from": [
+        "ScheduledActivity"
+      ],
+      "to": [
+        "Place",
+        "BusinessBranch",
+        "ActivityOffering"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": 1,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    },
+    {
+      "type": "HAS_TRAVEL_LEG",
+      "from": [
+        "ScheduledActivity"
+      ],
+      "to": [
+        "TravelLeg"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    },
+    {
+      "type": "USES_ROUTE",
+      "from": [
+        "TravelLeg"
+      ],
+      "to": [
+        "RouteEstimate",
+        "TransferEstimate"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    },
+    {
+      "type": "USED_ASSERTION",
+      "from": [
+        "PlanSnapshot"
+      ],
+      "to": [
+        "FactAssertion"
+      ],
+      "cardinality": {
+        "outMin": 0,
+        "outMax": null,
+        "inMin": 0,
+        "inMax": null
+      },
+      "contextKeys": [],
+      "visibility": "private"
+    }
+  ],
+  "globalConstraints": [
+    "Identifiers are opaque stable IDs; labels are not unique identifiers.",
+    "Do not merge different node types solely because they share a name, coordinate, brand or provider listing.",
+    "Confirmed identity links require the same semantic type and a recorded review decision; candidate links are not transitive identity.",
+    "Published value payloads are immutable or versioned; updates must not rewrite the values referenced by historical plan snapshots.",
+    "Business facts require subject, typed predicate, target-or-typed-scalar XOR, context, time metadata and provenance policy.",
+    "Do not use fetchedAt as validFrom, checkedAt as route dataVersion, or review approval as proof of every field.",
+    "No cycles in PART_OF_PLACE, AREA_PART_OF or DERIVED_FROM; no self-loop in identity or containment relationships.",
+    "Missing or stale data stays unknown, not false, zero, free, open or closed.",
+    "Direction, mode, profile, point role and route snapshot are part of route identity.",
+    "Price item, currency, charge unit, eligibility and effective dates are mandatory price context.",
+    "Source snapshots and embeddings inherit retention and usage restrictions.",
+    "Published value selection must resolve same-context temporal conflicts or return unknown/conflicting.",
+    "Mapping exact/part/related must not be collapsed to exact identity.",
+    "TransportFacility is a role of Place, not a second identity node.",
+    "Time, route and money feasibility is validated by deterministic code, not by generated prose."
+  ],
+  "operationalProfile": {
+    "rulesVersion": "kg4-eligibility-v1",
+    "outcomes": [
+      "valid",
+      "invalid",
+      "unknown"
+    ],
+    "automaticPublication": false,
+    "validity": "[from,to); missing bounds are unknown, not infinite",
+    "compatibility": "1.1 assertions may reference existing 1.0 entities; never rewrite old identities or reinterpret 1.0 assertions",
+    "freshness": "checkedAt is not map dataVersion; limits are application policies, not guarantees of truth",
+    "payloadContract": "KG-4-1-HOP-DONG.md",
+    "maxAgeHours": {
+      "hours": 720,
+      "operation": 168,
+      "price": 336,
+      "admission": 720,
+      "route": 24,
+      "access": 2160
+    }
+  }
+}

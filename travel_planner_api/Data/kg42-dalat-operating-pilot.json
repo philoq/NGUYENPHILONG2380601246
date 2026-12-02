@@ -1,0 +1,79 @@
+[
+  {
+    "catalogId": 7, "name": "Thác Datanla",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/thacdatanla", "locator": "Giới thiệu / Mở cửa - Đóng cửa",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Cổng du lịch hiển thị khung 07:00–17:00. Chưa nêu đủ thứ áp dụng, thời gian hiệu lực, ngày ngoại lệ hoặc giờ nhận khách cuối. Giờ nhận khách của từng sản phẩm Datanla cần đối chiếu riêng với đơn vị vận hành; không gộp thành giờ đóng toàn khu.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Cần xác nhận loại vé, khu vực và điều kiện tiếp đón tại ngày đi." },
+      "reportedHours": { "startMinute": 420, "endMinute": 1020, "scopeNote": "Khung hiển thị tham khảo, chưa xác nhận lịch lặp theo tuần hoặc giờ nhận khách cuối." }
+    }
+  },
+  {
+    "catalogId": 8, "name": "Thiền viện Trúc Lâm",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/thienvientruclam", "locator": "Giới thiệu / Mở cửa - Đóng cửa",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Nguồn hiển thị 07:00–17:00. Chưa có phạm vi ngày và lịch ngoại lệ rõ ràng. Việc địa danh được giới thiệu du lịch chưa xác nhận quyền vào mọi khu vực của thiền viện; cần đối chiếu khu vực dành cho khách và nội quy riêng.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Cần xác nhận khu vực được tiếp đón khách; không suy rộng cho khu nội viện." },
+      "reportedHours": { "startMinute": 420, "endMinute": 1020, "scopeNote": "Chưa đủ ngày áp dụng và ngoại lệ để xác nhận lịch theo ngày." }
+    }
+  },
+  {
+    "catalogId": 11, "name": "Ga Đà Lạt",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/gadalat", "locator": "Giới thiệu / Mở cửa - Đóng cửa",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Trang giới thiệu ghi khung 06:00–18:00. Đây chưa phải lịch tàu hoặc xác nhận có chuyến tàu. Nguồn chưa chỉ rõ ngày hiệu lực và các ngày ngoại lệ; giữ khung hiển thị làm tham khảo để đối chiếu.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Phân biệt tham quan nhà ga với việc mua vé và lên tàu." },
+      "reportedHours": { "startMinute": 360, "endMinute": 1080, "scopeNote": "Chỉ là thông tin giờ tại trang địa điểm, không áp dụng cho lịch chạy tàu." }
+    }
+  },
+  {
+    "catalogId": 10, "name": "Chùa Linh Phước",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/chualinhphuoc", "locator": "Giới thiệu / Mở cửa - Đóng cửa",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Cổng du lịch ghi khung 07:00–17:00. Trang không nêu rõ chu kỳ tuần, khoảng hiệu lực và ngoại lệ lễ. Chưa dùng thông tin giá hoặc thời lượng tham khảo của trang để xác nhận quyền tiếp cận tất cả khu vực.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Cần đối chiếu nội quy và khu vực đón khách tại ngày đi." },
+      "reportedHours": { "startMinute": 420, "endMinute": 1020, "scopeNote": "Giữ nguyên thiếu dữ liệu ngày áp dụng; chưa gán lịch tất cả các thứ." }
+    }
+  },
+  {
+    "catalogId": 1, "name": "Hồ Xuân Hương",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/hoxuanhuong", "locator": "Giới thiệu / Mở cửa - Đóng cửa",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Trang hiển thị khung 00:00–23:59. Không chuyển giá trị này thành khẳng định hồ hoặc mọi lối ven hồ luôn mở 24/7. Phạm vi khu vực, hoạt động dịch vụ và điều kiện tiếp cận vẫn cần xác minh riêng.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Chưa xác nhận mọi điểm tiếp cận hoặc hoạt động trên mặt hồ." },
+      "reportedHours": { "startMinute": 0, "endMinute": 1439, "scopeNote": "Giá trị 00:00–23:59 không được tự coi là bằng chứng hoạt động 24/7." }
+    }
+  },
+  {
+    "catalogId": 9, "name": "Hồ Tuyền Lâm",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/hotuyenlam", "locator": "Giới thiệu / Mở cửa - Đóng cửa",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Nguồn hiển thị 07:00–17:00 cho địa danh hồ, chưa chỉ rõ phạm vi điểm ngắm cảnh, bến thuyền hay dịch vụ. Không dùng giờ này để xác nhận ứng viên cầu tàu đang hoạt động hoặc có thể đi ô tô vào.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Cần xác minh điểm tiếp cận và phạm vi dịch vụ cụ thể." },
+      "reportedHours": { "startMinute": 420, "endMinute": 1020, "scopeNote": "Chưa rõ phạm vi dịch vụ và ngày áp dụng; không gán giờ cho bến thuyền." }
+    }
+  },
+  {
+    "catalogId": 14, "name": "Dinh II Đà Lạt",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/dinhii", "locator": "Giới thiệu / giờ hiển thị và mô tả công năng nhà khách",
+      "sourceCheckedAt": "2026-10-26T06:53:11Z", "serviceScope": "visiting",
+      "note": "Trang có khung 07:00–17:00 nhưng phần mô tả cho biết công năng nhà khách của UBND tỉnh. Chưa có bằng chứng trực tiếp về tiếp đón khách du lịch đại trà. Giữ quyền tham quan chưa biết, không suy ra được vào từ tên địa danh, giờ hoặc giá được liệt kê.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [], "tier": "weekly" },
+      "admission": { "visitorAccess": "unknown", "conditions": "Cần xác nhận với đơn vị quản lý về quyền tham quan và thủ tục trước khi đưa vào lịch chắc chắn." },
+      "reportedHours": { "startMinute": 420, "endMinute": 1020, "scopeNote": "Khung hiển thị không xác nhận quyền vào tham quan công trình đang dùng làm nhà khách." }
+    }
+  }
+]

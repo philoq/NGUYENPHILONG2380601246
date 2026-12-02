@@ -1,0 +1,102 @@
+[
+  {
+    "seedKey": "nt-pilot-ponagar-v1",
+    "name": "Tháp Bà Pô Nagar",
+    "address": "Đường Hai Tháng Tư, Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://dulichso.khanhhoa.gov.vn/article/thap-ba-po-nagar-77f",
+    "reviewedOn": "2026-11-24",
+    "fact": "Di tích gồm các tháp Chăm và khu Mandapa với các hàng cột.",
+    "activity": "Gợi ý quan sát kiến trúc tại khu vực được phép tham quan.",
+    "caution": "Khuyến nghị mặc trang phục phù hợp nơi thờ tự và đi cẩn thận trên bậc cấp."
+  },
+  {
+    "seedKey": "nt-pilot-honchong-v1",
+    "name": "Hòn Chồng",
+    "address": "Hòn Chồng, Vĩnh Phước, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://dulichso.khanhhoa.gov.vn/en/article/hon-chong-promontory-a0a",
+    "reviewedOn": "2026-11-24",
+    "fact": "Hòn Chồng là cụm đá ven bờ biển trong danh thắng Hòn Chồng – Hòn Đỏ.",
+    "activity": "Gợi ý ngắm biển và quan sát các khối đá từ khu vực được phép.",
+    "caution": "Khuyến nghị tránh đá trơn; không mặc định có chuyến đi đảo hoặc xuống nước."
+  },
+  {
+    "seedKey": "nt-pilot-cathedral-v1",
+    "name": "Nhà thờ Núi Nha Trang",
+    "address": "31A Thái Nguyên, Phước Tân, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://dulichso.khanhhoa.gov.vn/en/article/cathedral-parish-nui-church-7ee",
+    "reviewedOn": "2026-11-24",
+    "fact": "Đây là Nhà thờ Chánh tòa Kitô Vua, còn gọi là Nhà thờ Núi Nha Trang.",
+    "activity": "Gợi ý quan sát kiến trúc tại khu vực được phép đón khách.",
+    "caution": "Khuyến nghị giữ yên lặng; không mặc định được vào bên trong."
+  },
+  {
+    "seedKey": "nt-pilot-tramhuong-v1",
+    "name": "Tháp Trầm Hương",
+    "address": "Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://dulichso.khanhhoa.gov.vn/article/thap-tram-huong-94a",
+    "reviewedOn": "2026-11-24",
+    "fact": "Tháp Trầm Hương là công trình biểu tượng trên đường Trần Phú tại Nha Trang.",
+    "activity": "Gợi ý ngắm kiến trúc công trình từ khu vực được phép tiếp cận.",
+    "caution": "Chưa xác nhận các tầng trưng bày hoặc dịch vụ mở cho khách ngày đi."
+  },
+  {
+    "seedKey": "nt-pilot-cong-ntt-v1",
+    "name": "Cộng Cà Phê – Nguyễn Thiện Thuật",
+    "address": "97 Nguyễn Thiện Thuật, Phường Nha Trang, Tỉnh Khánh Hoà",
+    "sourceUrl": "https://congcaphe.com/store-detail/nha-trang/472/cong-ca-phe-nguyen-thien-thuat",
+    "reviewedOn": "2026-11-24",
+    "fact": "Đây là chi nhánh Cộng Cà Phê tại 97 Nguyễn Thiện Thuật.",
+    "activity": "Gợi ý nghỉ và chọn đồ uống theo thực đơn thực tế tại cơ sở.",
+    "caution": "Chưa xác nhận món còn phục vụ, chỗ ngồi hoặc giá ngày đi."
+  },
+  {
+    "seedKey": "nt-pilot-highlands-vincom-v1",
+    "name": "Highlands Coffee – Vincom Nha Trang",
+    "address": "Gian hàng L1-05, tầng L1, TTTM Vincom, 44-46 Lê Thánh Tôn, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang/22/vincom-nha-trang.html",
+    "reviewedOn": "2026-11-24",
+    "fact": "Đây là Highlands Coffee tại gian hàng L1-05 trong Vincom Nha Trang.",
+    "activity": "Gợi ý nghỉ và chọn đồ uống theo thực đơn thực tế của chi nhánh.",
+    "caution": "Cần kiểm tra khả năng tiếp cận gian hàng và chỗ ngồi."
+  },
+  {
+    "seedKey": "nt-pilot-highlands-panorama-v1",
+    "name": "Highlands Coffee – Panorama Nha Trang",
+    "address": "02 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang/599/highlands-coffee-panorama-nha-trang.html",
+    "reviewedOn": "2026-11-24",
+    "fact": "Đây là Highlands Coffee Panorama Nha Trang tại 02 Hùng Vương.",
+    "activity": "Gợi ý nghỉ và chọn đồ uống theo thực đơn thực tế của chi nhánh.",
+    "caution": "Không mặc định chỗ ngồi có tầm nhìn cụ thể."
+  },
+  {
+    "seedKey": "nt-pilot-louisiane-v1",
+    "name": "Louisiane Brewhouse",
+    "address": "Lô 29 công viên Trần Phú, Nha Trang, Việt Nam",
+    "sourceUrl": "https://louisianebrewhouse.com.vn/lien-he-voi-chung-toi/",
+    "reviewedOn": "2026-11-24",
+    "fact": "Louisiane Brewhouse là cơ sở ăn uống tại lô 29 công viên Trần Phú.",
+    "activity": "Gợi ý chọn bữa ăn phù hợp khẩu vị và nhu cầu ăn kiêng theo thực đơn thực tế.",
+    "caution": "Chưa xác nhận món còn phục vụ hoặc chỗ ngồi; hoạt động bổ sung cần hỏi riêng."
+  },
+  {
+    "seedKey": "nt-pilot-sailingclub-v1",
+    "name": "Sailing Club Nha Trang",
+    "address": "72-74 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+    "sourceUrl": "https://sailingclubnhatrang.com/news/",
+    "reviewedOn": "2026-11-24",
+    "fact": "Sailing Club Nha Trang là cơ sở tại 72-74 Trần Phú.",
+    "activity": "Gợi ý dùng bữa theo thực đơn thực tế nếu cơ sở nhận phục vụ vào giờ dự kiến.",
+    "caution": "Không mặc định bao gồm lặn biển, sự kiện hoặc đặt chỗ."
+  },
+  {
+    "seedKey": "nt-pilot-ngongallery-v1",
+    "name": "Ngon Gallery Nha Trang",
+    "address": "Tầng 2, Citadines Bayfront, 62 Trần Phú, Lộc Thọ, Nha Trang",
+    "sourceUrl": "https://ngongalleryvn.com/lien-he/",
+    "reviewedOn": "2026-11-24",
+    "fact": "Ngon Gallery Nha Trang nằm ở tầng 2 Citadines Bayfront, 62 Trần Phú.",
+    "activity": "Gợi ý dùng bữa theo thực đơn thực tế và kiểm tra yêu cầu đặt bàn.",
+    "caution": "Không mặc định loại buffet hoặc món cụ thể luôn có."
+  }
+]

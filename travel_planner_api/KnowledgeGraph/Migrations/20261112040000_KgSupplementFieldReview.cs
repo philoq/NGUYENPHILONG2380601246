@@ -1,0 +1,20 @@
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+namespace TravelPlannerAPI.KnowledgeGraph.Migrations;
+[DbContext(typeof(KnowledgeGraphDbContext)),Migration("20261112040000_KgSupplementFieldReview")]
+public sealed class KgSupplementFieldReviewMigration:Migration
+{
+    protected override void Up(MigrationBuilder b)
+    {
+        b.CreateTable("KgSupplementReviewBatches",t=>new{Id=t.Column<Guid>(nullable:false),ProposalId=t.Column<Guid>(nullable:false),CatalogId=t.Column<int>(nullable:false),CatalogSequence=t.Column<int>(nullable:false),ActorId=t.Column<int>(nullable:false),CreatedAt=t.Column<DateTime>(nullable:false),PreviewToken=t.Column<string>(type:"nvarchar(64)",maxLength:64,nullable:false),RequestHash=t.Column<string>(type:"nvarchar(64)",maxLength:64,nullable:false),PayloadJson=t.Column<string>(type:"nvarchar(max)",nullable:false),PayloadHash=t.Column<string>(type:"nvarchar(64)",maxLength:64,nullable:false)},constraints:t=>{
+            t.PrimaryKey("PK_KgSupplementReviewBatches",x=>x.Id);t.CheckConstraint("CK_KgSupplementReviewBatches_Json","ISJSON([PayloadJson])=1");t.CheckConstraint("CK_KgSupplementReviewBatches_Sequence","[CatalogSequence]>0");t.ForeignKey("FK_KgSupplementReviewBatches_KgSupplementProposals_ProposalId",x=>x.ProposalId,"KgSupplementProposals","Id",onDelete:ReferentialAction.Restrict);});
+        b.CreateIndex("IX_KgSupplementReviewBatches_ProposalId_ActorId_PreviewToken_RequestHash","KgSupplementReviewBatches",new[]{"ProposalId","ActorId","PreviewToken","RequestHash"},unique:true);b.CreateIndex("IX_KgSupplementReviewBatches_CatalogId_CatalogSequence","KgSupplementReviewBatches",new[]{"CatalogId","CatalogSequence"},unique:true);
+        b.CreateTable("KgSupplementFieldDecisions",t=>new{Id=t.Column<Guid>(nullable:false),BatchId=t.Column<Guid>(nullable:false),ProposalId=t.Column<Guid>(nullable:false),CatalogId=t.Column<int>(nullable:false),Field=t.Column<string>(type:"nvarchar(80)",maxLength:80,nullable:false),Action=t.Column<string>(type:"nvarchar(10)",maxLength:10,nullable:false)},constraints:t=>{
+            t.PrimaryKey("PK_KgSupplementFieldDecisions",x=>x.Id);t.CheckConstraint("CK_KgSupplementFieldDecisions_Action","[Action] IN ('accept','reject') AND NOT ([Field]='photon.name' AND [Action]='accept')");t.CheckConstraint("CK_KgSupplementFieldDecisions_Field","[Field] IN ('photon.name','photon.housenumber','photon.street','photon.latitude','photon.longitude')");
+            t.ForeignKey("FK_KgSupplementFieldDecisions_KgSupplementReviewBatches_BatchId",x=>x.BatchId,"KgSupplementReviewBatches","Id",onDelete:ReferentialAction.Restrict);t.ForeignKey("FK_KgSupplementFieldDecisions_KgSupplementProposals_ProposalId",x=>x.ProposalId,"KgSupplementProposals","Id",onDelete:ReferentialAction.Restrict);});
+        b.CreateIndex("IX_KgSupplementFieldDecisions_ProposalId_Field","KgSupplementFieldDecisions",new[]{"ProposalId","Field"},unique:true);b.CreateIndex("IX_KgSupplementFieldDecisions_CatalogId_Field","KgSupplementFieldDecisions",new[]{"CatalogId","Field"});b.CreateIndex("IX_KgSupplementFieldDecisions_BatchId","KgSupplementFieldDecisions","BatchId");
+        foreach(var table in new[]{"KgSupplementReviewBatches","KgSupplementFieldDecisions"})b.Sql($"EXEC(N'CREATE TRIGGER [TR_{table}_Immutable] ON [{table}] INSTEAD OF UPDATE, DELETE AS BEGIN THROW 51000, ''Supplement decisions are immutable.'', 1; END');");
+        b.Sql("EXEC(N'CREATE TRIGGER [TR_KgSupplementFieldDecisions_Scope] ON [KgSupplementFieldDecisions] AFTER INSERT AS BEGIN IF EXISTS(SELECT 1 FROM inserted i JOIN KgSupplementReviewBatches b ON i.BatchId=b.Id JOIN KgSupplementProposals p ON p.Id=b.ProposalId JOIN KgSupplementRuns r ON r.Id=p.RunId WHERE i.ProposalId<>b.ProposalId OR i.CatalogId<>b.CatalogId OR i.CatalogId<>r.CatalogId) THROW 51000, ''Decision scope mismatch.'', 1; END');");
+    }
+    protected override void Down(MigrationBuilder b){b.DropTable("KgSupplementFieldDecisions");b.DropTable("KgSupplementReviewBatches");}
+}

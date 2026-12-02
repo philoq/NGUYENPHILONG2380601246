@@ -1,0 +1,209 @@
+[
+  {
+    "catalogId": 1,
+    "name": "Hồ Xuân Hương",
+    "sourceUrl": "https://visitlamdong.vn/vi/hoxuanhuong",
+    "locator": "Giới thiệu: cảnh quan hồ và đi bộ quanh hồ",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Hồ Xuân Hương nằm ở trung tâm Đà Lạt và được giới thiệu cho hoạt động đi bộ ven hồ.",
+    "activity": "Đi dạo một đoạn ven hồ, quan sát cảnh quan và chụp ảnh; chọn đoạn phù hợp thời gian thay vì mặc định đi trọn vòng hồ.",
+    "advice": "Nếu mưa, cân nhắc rút ngắn phần đi bộ; hoạt động thuê xe hoặc trên mặt nước cần lựa chọn và dự trù riêng.",
+    "tags": [
+      "nature",
+      "photography",
+      "relaxation"
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "defaultMinutes": 60
+  },
+  {
+    "catalogId": 2,
+    "name": "Chợ Đà Lạt",
+    "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat/",
+    "locator": "Shop the central market: nông sản và đặc sản",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Chợ trung tâm Đà Lạt có các gian nông sản, thực phẩm và hàng đặc sản.",
+    "activity": "Dạo các dãy hàng nông sản, quan sát sinh hoạt mua bán và chọn đặc sản làm quà nếu có nhu cầu.",
+    "advice": "Hỏi giá trước khi mua và giữ đồ cá nhân; bữa ăn hoặc mua sắm thêm cần tính riêng.",
+    "tags": [
+      "food",
+      "culture",
+      "photography"
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "defaultMinutes": 60
+  },
+  {
+    "catalogId": 3,
+    "name": "Chùa Linh Sơn",
+    "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat/",
+    "locator": "Explore peaceful pagodas: Linh Son Pagoda",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Chùa Linh Sơn ở Đà Lạt có sân và hành lang trong khuôn viên chùa.",
+    "activity": "Tham quan sân và kiến trúc khu vực dành cho khách, dành thời gian quan sát không gian chùa trong yên tĩnh.",
+    "advice": "Mặc trang phục kín đáo, giữ yên lặng và tuân thủ khu vực được phép vào.",
+    "tags": [
+      "culture",
+      "architecture",
+      "relaxation"
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "defaultMinutes": 60
+  },
+  {
+    "catalogId": 7,
+    "name": "Thác Datanla",
+    "sourceUrl": "https://lamdong.gov.vn/sites/en/tourist/famous-landscape/SitePages/dalanta-waterfall.aspx",
+    "locator": "Dalanta waterfall: cảnh quan, đường xuống thác và hoạt động riêng",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Datanla có cảnh quan thác và rừng; nguồn giới thiệu lối đi xuống thác và xe trượt.",
+    "activity": "Dành thời gian di chuyển trong khu tham quan và ngắm cảnh thác; xe trượt và hoạt động mạo hiểm là lựa chọn riêng.",
+    "advice": "Đi giày bám tốt; nếu mưa lớn cần kiểm tra tình trạng đón khách. Không mặc định xe trượt, canyoning hoặc trò chơi đã gồm trong vé cơ sở.",
+    "tags": [
+      "nature",
+      "photography"
+    ],
+    "minMinutes": 90,
+    "maxMinutes": 150,
+    "defaultMinutes": 120
+  },
+  {
+    "catalogId": 9,
+    "name": "Hồ Tuyền Lâm",
+    "sourceUrl": "https://visitlamdong.vn/vi/hotuyenlam",
+    "locator": "Giới thiệu: thắng cảnh, đi bộ và du lịch sinh thái",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Hồ Tuyền Lâm được giới thiệu với cảnh quan hồ và các hoạt động đi bộ, tham quan sinh thái.",
+    "activity": "Đi dạo tại khu vực ven hồ được phép, chọn điểm ngắm cảnh và nghỉ ngoài trời; chừa thời gian quay về điểm đón.",
+    "advice": "Không tự xuống nước; nếu muốn đi thuyền hoặc kayak, cần chọn đơn vị cung cấp và tính thời lượng, chi phí riêng.",
+    "tags": [
+      "nature",
+      "photography",
+      "relaxation"
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "defaultMinutes": 90
+  },
+  {
+    "catalogId": 10,
+    "name": "Chùa Linh Phước",
+    "sourceUrl": "https://visitlamdong.vn/vi/chualinhphuoc",
+    "locator": "Giới thiệu: trang trí bằng gốm sứ và Long Hoa Viên",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Chùa Linh Phước có kiến trúc trang trí bằng các mảnh gốm, sứ và thủy tinh.",
+    "activity": "Quan sát các chi tiết trang trí gốm sứ, tham quan khu vực mở cho khách và chụp ảnh ở nơi được phép.",
+    "advice": "Mặc trang phục phù hợp nơi tôn giáo; tránh ảnh hưởng sinh hoạt và không mặc định mọi khu trưng bày đều mở.",
+    "tags": [
+      "culture",
+      "architecture",
+      "photography"
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "defaultMinutes": 90
+  },
+  {
+    "catalogId": 11,
+    "name": "Ga Đà Lạt",
+    "sourceUrl": "https://vietnam.travel/place-to-go/south-central-coast-central-highlands/dalat/",
+    "locator": "Ride the train / kiến trúc ga",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Đà Lạt có ga với kiến trúc lịch sử và tuyến tàu du lịch hướng Trại Mát.",
+    "activity": "Tham quan kiến trúc nhà ga và khu vực được phép chụp ảnh; tách chuyến tàu Trại Mát thành hoạt động riêng nếu muốn đi.",
+    "advice": "Khung này chỉ dành tham quan ga, không bao gồm chuyến tàu. Cần kiểm tra giờ tàu và mua vé riêng.",
+    "tags": [
+      "history",
+      "architecture",
+      "photography"
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "defaultMinutes": 60
+  },
+  {
+    "catalogId": 18,
+    "name": "Vườn hoa thành phố Đà Lạt",
+    "sourceUrl": "https://visitlamdong.vn/vi/vuonhoathanhpho",
+    "locator": "Giới thiệu / vị trí phía đông bắc hồ và khu trưng bày hoa",
+    "checkedAt": "2026-11-16T01:50:00+00:00",
+    "sourceFact": "Vườn hoa thành phố ở phía đông bắc hồ Xuân Hương và có các khu trưng bày nhiều loại hoa.",
+    "activity": "Đi dạo nhẹ ở một phần vườn hoa, chọn vài khu trưng bày để ngắm và chụp ảnh. Dừng nghỉ theo nhịp đi.",
+    "advice": "Kiểm tra giờ nhận khách, vé và lối vào trước khi đi. Thời lượng gợi ý dành cho một lượt ngắn; khả năng tiếp cận và độ dốc chưa được xác minh.",
+    "tags": ["nature", "photography", "light_walk"],
+    "minMinutes": 30,
+    "maxMinutes": 90,
+    "defaultMinutes": 45
+  },
+  {
+    "catalogId": 19,
+    "name": "Quảng trường Lâm Viên",
+    "sourceUrl": "https://visitlamdong.vn/vi/quangtruonglamvien",
+    "locator": "Giới thiệu / quảng trường hướng ra hồ Xuân Hương",
+    "checkedAt": "2026-11-16T01:50:00+00:00",
+    "sourceFact": "Quảng trường Lâm Viên là không gian hướng ra hồ Xuân Hương, trên đường Trần Quốc Toản.",
+    "activity": "Đi dạo nhẹ ở phần quảng trường ngoài trời mở cho khách và dừng chụp ảnh hướng hồ. Có thể rút ngắn nếu chỉ ghé ngắm cảnh.",
+    "advice": "Chọn đoạn phù hợp sức đi và thời tiết. Khi có sự kiện, hỏi lại khu vực được vào; các công trình và dịch vụ bên trong có lịch riêng.",
+    "tags": ["photography", "relaxation", "light_walk"],
+    "minMinutes": 20,
+    "maxMinutes": 60,
+    "defaultMinutes": 30
+  },
+  {
+    "catalogId": 35,
+    "name": "Hồ Than Thở",
+    "sourceUrl": "https://visitlamdong.vn/vi/hothantho",
+    "locator": "Giới thiệu: hồ, rừng thông và hoạt động dạo chơi",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Hồ Than Thở có cảnh quan hồ và rừng thông, được giới thiệu cho hoạt động dạo chơi và chụp ảnh.",
+    "activity": "Dạo khuôn viên được phép, ngắm cảnh hồ và rừng thông; lựa chọn các điểm dừng chụp ảnh phù hợp nhịp đi.",
+    "advice": "Không tự coi dịch vụ bổ sung đang hoạt động hoặc nằm trong chi phí tham quan; cần kiểm tra trước khi chọn.",
+    "tags": [
+      "nature",
+      "photography",
+      "relaxation"
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "defaultMinutes": 90
+  },
+  {
+    "catalogId": 36,
+    "name": "Nhà thờ Cam Ly",
+    "sourceUrl": "https://visitlamdong.vn/vi/nhathocamly",
+    "locator": "Giới thiệu: kiến trúc cách điệu mái nhà Rông",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Nhà thờ Cam Ly có thiết kế mái lấy cảm hứng từ nhà Rông Tây Nguyên.",
+    "activity": "Quan sát mái và hình khối kiến trúc từ khu vực cho phép, tìm hiểu nét kết hợp văn hóa trong công trình.",
+    "advice": "Tôn trọng sinh hoạt tôn giáo, kiểm tra quyền tham quan bên trong và quy định chụp ảnh tại chỗ.",
+    "tags": [
+      "culture",
+      "architecture",
+      "photography"
+    ],
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "defaultMinutes": 60
+  },
+  {
+    "catalogId": 39,
+    "name": "Thác Prenn",
+    "sourceUrl": "https://visitlamdong.vn/vi/thacprenn",
+    "locator": "Giới thiệu: cảnh quan thác và cây xanh",
+    "checkedAt": "2026-11-11T06:39:07+00:00",
+    "sourceFact": "Thác Prenn có cảnh quan thác nước giữa cây xanh và rừng thông.",
+    "activity": "Dành thời gian ngắm thác và dạo khu vực tham quan được phép; chừa khoảng nghỉ, không gộp mọi dịch vụ của khu du lịch vào một lượt ngắm thác.",
+    "advice": "Nếu mưa, cần kiểm tra điều kiện tham quan và đi giày bám tốt. Các trò chơi, cáp treo hoặc dịch vụ thêm phải xác nhận riêng.",
+    "tags": [
+      "nature",
+      "photography",
+      "relaxation"
+    ],
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "defaultMinutes": 90
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "key": "nhatrang", "label": "Nha Trang", "maxDays": 2,
+  "visitMinutes": 90, "cafeMinutes": 45, "mealMinutes": 45,
+  "dinnerMinutes": 60, "transferMinutes": 30,
+  "visitsPerDay": 2, "relaxedVisitsPerDay": 1, "cafesPerDay": 1,
+  "breakfastStart": 420, "lunchStart": 690, "dinnerStart": 1080,
+  "firstVisitStart": 540, "secondVisitStart": 810, "cafeStart": 960,
+  "sightseeingEnd": 1050,
+  "clusterRadiusKm": 2.5, "maxInterVisitKm": 12
+}

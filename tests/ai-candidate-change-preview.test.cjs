@@ -1,0 +1,23 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const ts=require('../travel_planner_web/node_modules/typescript');
+const React=require('../travel_planner_web/node_modules/react');
+const {renderToStaticMarkup}=require('../travel_planner_web/node_modules/react-dom/server');
+const source=fs.readFileSync('travel_planner_web/src/components/trips/CandidateChangePreview.tsx','utf8');
+const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+const m={exports:{}};
+new Function('require','exports','module',js)(name=>{
+  if(name==='react/jsx-runtime')return require('../travel_planner_web/node_modules/react/jsx-runtime');
+  if(name==='@/components/ui/Modal')return {default:({open,children})=>open?React.createElement('div',null,children):null};
+  throw Error(name);
+},m.exports,m);
+const preview={previewId:'fixture',beforeName:'Cũ',beforeAddress:'',beforeLatitude:null,beforeLongitude:null,candidate:{name:'<script>fixture</script>',address:'Mới',latitude:11.9,longitude:108.4,provider:'photon'},canApply:true,issues:[],warnings:['Chưa xác minh giờ'],expiresAt:'2026-11-24T00:00:00Z',beforeTotal:null,afterTotal:{lower:100,upper:200},legs:[],scheduleChanges:['Di chuyển mới: 30 phút']};
+const render=(p,busy=false)=>renderToStaticMarkup(React.createElement(m.exports.default,{preview:p,busy,onCancel(){},onApply(){}}));
+let html=render(preview);
+assert.ok(html.includes('Cũ')&&html.includes('Mới')&&html.includes('Chưa có đủ tọa độ'));
+assert.ok(html.includes('chưa duyệt vào danh mục')&&html.includes('Di chuyển mới: 30 phút'));
+assert.ok(html.includes('Hủy · giữ phương án cũ')&&html.includes('Xác nhận áp dụng'));
+assert.ok(html.includes('&lt;script&gt;')&&!html.includes('<script>'));
+html=render({...preview,canApply:false,issues:['Chồng giờ']});assert.ok(html.includes('role="alert"')&&html.includes('Chồng giờ')&&html.includes('disabled=""'));
+html=render(preview,true);assert.equal((html.match(/disabled=""/g)||[]).length,2);
+assert.equal(render(null),'');
+console.log('Candidate preview: comparisons, disclosed slots, warnings, blocked/busy buttons and escaped content passed.');

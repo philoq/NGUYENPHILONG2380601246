@@ -1,0 +1,89 @@
+[
+  {
+    "catalogId": 4,
+    "name": "Nhà thờ Domaine de Marie",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/nhathodomainedem",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / tên Mai Anh, địa chỉ và kiến trúc",
+      "sourceCheckedAt": "2026-11-16T00:39:10Z",
+      "note": "Đúng nhà thờ Mai Anh tại 1 Ngô Quyền. Đồi Mai Anh mô tả vị trí; tên đường nguồn này ghi Ngô Quyền.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": { "startMinute": 420, "endMinute": 1020, "scopeNote": "Khung giới thiệu của cổng du lịch; giờ đón khách và khu vực mở trong ngày cần xác nhận." },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Nhà thờ Mai Anh ở số 1 Ngô Quyền. Có thể dành thời gian quan sát mái và các bậc thang phía trước từ khu vực dành cho khách." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 60 phút. Đây là thời lượng tham khảo và có thể điều chỉnh theo lịch." }
+      ]
+    }
+  },
+  {
+    "catalogId": 18,
+    "name": "Vườn hoa thành phố Đà Lạt",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/vuonhoathanhpho",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / vị trí ven hồ, thời lượng, giờ và giá hiển thị",
+      "sourceCheckedAt": "2026-11-16T00:39:10Z",
+      "note": "Trang mô tả vườn hoa ở phía đông bắc hồ Xuân Hương, đường Trần Quốc Toản, riêng với Rừng Hoa Đà Lạt trên đường Mai Anh Đào.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": { "startMinute": 420, "endMinute": 1080, "scopeNote": "Khung giới thiệu; chưa đối chiếu giờ nhận khách cuối và các ngày có sự kiện." },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Gợi ý đi dạo và xem các khu trưng bày hoa ở Vườn hoa thành phố trên đường Trần Quốc Toản. Phân biệt với Rừng Hoa Đà Lạt." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 90 phút. Thời lượng phụ thuộc các khu muốn tham quan." },
+        { "kind": "price", "text": "Cổng du lịch hiển thị 30.000đ. Chưa rõ đối tượng, hạng vé và thời gian hiệu lực, nên chưa tính vào dự trù của nhóm." }
+      ]
+    }
+  },
+  {
+    "catalogId": 19,
+    "name": "Quảng trường Lâm Viên",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/quangtruonglamvien",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / vị trí, không gian ngoài trời và thời lượng",
+      "sourceCheckedAt": "2026-11-16T00:39:10Z",
+      "note": "Đối chiếu quảng trường hướng ra hồ Xuân Hương trên đường Trần Quốc Toản, tách phạm vi quảng trường với các công trình và dịch vụ bên trong.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": { "startMinute": 420, "endMinute": 1320, "scopeNote": "Khung của trang địa danh; các công trình, sự kiện và dịch vụ có thể có lịch riêng." },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Gợi ý đi bộ và chụp ảnh ở không gian ngoài trời hướng ra hồ Xuân Hương. Hoạt động trong nhà hoặc sự kiện cần xác nhận riêng." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 90 phút. Có thể rút ngắn nếu chỉ ghé chụp ảnh." }
+      ]
+    }
+  },
+  {
+    "catalogId": 37,
+    "name": "Nhà thờ chính tòa Đà Lạt",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/nhathoconga",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / Nhà thờ Con Gà, địa chỉ và công trình",
+      "sourceCheckedAt": "2026-11-16T00:39:10Z",
+      "note": "Cổng du lịch ghi Nhà thờ Con Gà tại 17 Trần Phú. Nhận dạng cùng nhà thờ chính tòa trên đường Trần Phú; số nhà là quan sát nguồn, không ghi đè danh mục.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": { "startMinute": 315, "endMinute": 1080, "scopeNote": "Khung giới thiệu; chưa xác nhận giờ vào tham quan, lịch lễ hoặc phạm vi khách được vào." },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Cổng du lịch ghi Nhà thờ Con Gà tại 17 Trần Phú. Gợi ý quan sát mặt đứng và tháp chuông; hỏi trước khi tham quan bên trong." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 60 phút. Thời lượng thực tế phụ thuộc phần khuôn viên mở cho khách." }
+      ]
+    }
+  },
+  {
+    "catalogId": 38,
+    "name": "Thiền viện Vạn Hạnh (Đà Lạt)",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/thienvienvanhanh",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / địa chỉ và tượng Phật ngoài trời",
+      "sourceCheckedAt": "2026-11-16T00:39:10Z",
+      "note": "Đối chiếu tên và địa chỉ 39 Phù Đổng Thiên Vương. Photon và danh mục còn khác vị trí đại diện; thông tin tham khảo không giải quyết mâu thuẫn tọa độ.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": { "startMinute": 420, "endMinute": 1200, "scopeNote": "Khung giới thiệu; cần xem nội quy và giờ đón khách theo ngày." },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Thiền viện ở số 39 Phù Đổng Thiên Vương. Có thể quan sát tượng Phật ngoài trời từ khu vực dành cho khách." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 60 phút. Thời lượng xếp lịch tùy thời gian di chuyển và khu vực có thể tham quan." },
+        { "kind": "access", "text": "Các nguồn bản đồ từng trả vị trí đại diện khác nhau. Chưa đối chiếu được cổng vào, bãi đỗ và phần đường đi bộ." }
+      ]
+    }
+  }
+]

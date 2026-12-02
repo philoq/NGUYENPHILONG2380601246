@@ -1,0 +1,469 @@
+{
+  "items": [
+    {
+      "seedKey": "dalat:xuan-huong",
+      "name": "Hồ Xuân Hương",
+      "address": "Trung tâm Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Trung tâm Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Xuan Huong Lake"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9450803,
+      "longitude": 108.4487222
+    },
+    {
+      "seedKey": "dalat:market",
+      "name": "Chợ Đà Lạt",
+      "address": "Trung tâm Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Trung tâm Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Dalat Market"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9435196,
+      "longitude": 108.4372097
+    },
+    {
+      "seedKey": "dalat:linh-son",
+      "name": "Chùa Linh Sơn",
+      "address": "Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Linh Son Pagoda"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9502576,
+      "longitude": 108.4370196
+    },
+    {
+      "seedKey": "dalat:domaine",
+      "name": "Nhà thờ Domaine de Marie",
+      "address": "Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Domaine de Marie Church"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9496625,
+      "longitude": 108.430137
+    },
+    {
+      "seedKey": "dalat:cafe-tung",
+      "name": "Café Tùng",
+      "address": "Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "cafe",
+      "area": "Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Cafe Tung",
+        "Cà phê Tùng"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9442999,
+      "longitude": 108.4358347
+    },
+    {
+      "seedKey": "dalat:la-viet",
+      "name": "La Viet Coffee",
+      "address": "Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "cafe",
+      "area": "Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Là Việt Coffee",
+        "Cà phê Là Việt"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9569186,
+      "longitude": 108.435107
+    },
+    {
+      "seedKey": "dalat:datanla",
+      "name": "Thác Datanla",
+      "address": "Khu vực phía nam Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Khu vực phía nam Đà Lạt",
+      "suggestedMinutes": 120,
+      "aliases": [
+        "Datanla Waterfall"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9011774,
+      "longitude": 108.4488444
+    },
+    {
+      "seedKey": "dalat:truc-lam",
+      "name": "Thiền viện Trúc Lâm",
+      "address": "Khu vực Tuyền Lâm, Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Khu vực Tuyền Lâm, Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Truc Lam Monastery"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9041575,
+      "longitude": 108.4347865
+    },
+    {
+      "seedKey": "dalat:tuyen-lam",
+      "name": "Hồ Tuyền Lâm",
+      "address": "Khu vực phía nam Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Khu vực phía nam Đà Lạt",
+      "suggestedMinutes": 90,
+      "aliases": [
+        "Tuyen Lam Lake"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.8995542,
+      "longitude": 108.4372983
+    },
+    {
+      "seedKey": "dalat:linh-phuoc",
+      "name": "Chùa Linh Phước",
+      "address": "Trại Mát, Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Trại Mát, Đà Lạt",
+      "suggestedMinutes": 90,
+      "aliases": [
+        "Linh Phuoc Pagoda"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9442799,
+      "longitude": 108.4993994
+    },
+    {
+      "seedKey": "dalat:station",
+      "name": "Ga Đà Lạt",
+      "address": "Đà Lạt",
+      "city": "Đà Lạt",
+      "kind": "attraction",
+      "area": "Đà Lạt",
+      "suggestedMinutes": 60,
+      "aliases": [
+        "Dalat Railway Station",
+        "Ga xe lửa Đà Lạt"
+      ],
+      "sourceUrl": "https://vietnam.travel/places-to-go/south-central-coast-central-highlands/dalat",
+      "sourceReviewedOn": "2026-10-17",
+      "verificationScope": "name_only",
+      "latitude": 11.9415603,
+      "longitude": 108.4542354
+    },
+    {
+      "seedKey": "dalat:langbiang",
+      "name": "Khu du lịch Langbiang",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Langbiang"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:crazy-house",
+      "name": "Biệt thự Hằng Nga",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Crazy House",
+        "Hang Nga Guesthouse"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/bietthuhangnga",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:palace-2",
+      "name": "Dinh II Đà Lạt",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "King Palace II"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:tunnel",
+      "name": "Đường hầm điêu khắc Đà Lạt",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Sculpture Tunnel",
+        "Đà Lạt Star"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:van-thanh",
+      "name": "Làng hoa Vạn Thành",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Van Thanh Flower Village"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:valley-love",
+      "name": "Thung lũng Tình Yêu",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Valley of Love"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:flower-garden",
+      "name": "Vườn hoa thành phố Đà Lạt",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Dalat Flower Garden"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:lam-vien",
+      "name": "Quảng trường Lâm Viên",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Lam Vien Square"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:cu-lan",
+      "name": "Làng Cù Lần",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Cu Lan Village"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:mongo-land",
+      "name": "Mongo Land Đà Lạt",
+      "kind": "attraction",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Mongo Land Dalat"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/places",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:ana-mandara",
+      "name": "Ana Mandara Villas Dalat",
+      "kind": "hotel",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Ana Mandara Đà Lạt"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:dalat-palace",
+      "name": "Dalat Palace Hotel",
+      "kind": "hotel",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Khách sạn Dalat Palace"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:leuleu",
+      "name": "Leuleu Hostels",
+      "kind": "hotel",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Lều Lều Hostel"
+      ],
+      "sourceUrl": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:marigold",
+      "name": "Marigold Hotel Dalat",
+      "kind": "hotel",
+      "city": "Đà Lạt",
+      "address": "83 Bùi Thị Xuân, phường Xuân Hương - Đà Lạt, Lâm Đồng",
+      "area": "",
+      "aliases": [
+        "Khách sạn Marigold Đà Lạt"
+      ],
+      "sourceUrl": "https://www.marigoldhotel.vn/",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_address",
+      "houseNumber": "83",
+      "street": "Bùi Thị Xuân"
+    },
+    {
+      "seedKey": "dalat:thuy-ta",
+      "name": "Nhà hàng Thủy Tạ",
+      "kind": "restaurant",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Thuy Ta Restaurant"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/restaurants",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:hoan-kiet",
+      "name": "Nhà hàng Hoàn Kiệt",
+      "kind": "restaurant",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Hoan Kiet Restaurant"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/restaurants",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:fungi-chingu",
+      "name": "Fungi Chingu - Nguyễn Thị Minh Khai",
+      "kind": "restaurant",
+      "city": "Đà Lạt",
+      "address": "01 Nguyễn Thị Minh Khai, Đà Lạt",
+      "area": "",
+      "aliases": [
+        "Fungi Chingu Nguyễn Thị Minh Khai"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/restaurants",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_address",
+      "houseNumber": "01",
+      "street": "Nguyễn Thị Minh Khai"
+    },
+    {
+      "seedKey": "dalat:deja-vu",
+      "name": "Nhà hàng Deja Vu",
+      "kind": "restaurant",
+      "city": "Đà Lạt",
+      "address": "",
+      "area": "",
+      "aliases": [
+        "Deja Vu Restaurant"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/restaurants",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_only"
+    },
+    {
+      "seedKey": "dalat:sushi-mimi",
+      "name": "Sushi Mimi - Bùi Thị Xuân",
+      "kind": "restaurant",
+      "city": "Đà Lạt",
+      "address": "103 Bùi Thị Xuân, Đà Lạt",
+      "area": "",
+      "aliases": [
+        "Sushi Mimi Bùi Thị Xuân"
+      ],
+      "sourceUrl": "https://visitlamdong.vn/en/restaurants",
+      "sourceReviewedOn": "2026-10-25",
+      "verificationScope": "name_address",
+      "houseNumber": "103",
+      "street": "Bùi Thị Xuân"
+    }
+  ],
+  "commit": false
+}

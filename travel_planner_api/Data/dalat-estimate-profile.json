@@ -1,0 +1,303 @@
+{
+  "version": "dalat-reference-estimates-20261110-v5",
+  "region": "dalat",
+  "basis": "Hiệu chỉnh một phần từ nguồn công khai có ngày đối chiếu; khoảng giá gồm biên dự phòng do ứng dụng đặt, không phải báo giá theo ngày đi. Ăn uống và phần chưa có nguồn đủ điều kiện vẫn dùng giả định; chưa khảo sát thị trường đại diện.",
+  "distanceFactorLower": 1.2,
+  "distanceFactorUpper": 2.2,
+  "speedLowerKph": 12,
+  "speedUpperKph": 30,
+  "motorbikeSpeedLowerKph": 15,
+  "motorbikeSpeedUpperKph": 35,
+  "bufferMinutes": 10,
+  "maxStraightKm": 150,
+  "taxiCapacity": 4,
+  "motorbikeCapacity": 2,
+  "taxiStart": [
+    15000,
+    20000
+  ],
+  "taxiPerKm": [
+    11800,
+    16000
+  ],
+  "motorbikePerKm": [
+    1000,
+    2000
+  ],
+  "motorbikePerDay": [
+    100000,
+    180000
+  ],
+  "placeCategories": {
+    "Quảng trường Lâm Viên": "outdoor"
+  },
+  "prices": {
+    "breakfast": [
+      30000,
+      70000
+    ],
+    "lunch": [
+      60000,
+      120000
+    ],
+    "dinner": [
+      80000,
+      180000
+    ],
+    "cafe": [
+      30000,
+      90000
+    ],
+    "attraction": [
+      60000,
+      250000
+    ],
+    "outdoor": [
+      0,
+      80000
+    ],
+    "religious": [
+      0,
+      50000
+    ]
+  },
+  "references": [
+    {
+      "id": "lado-4seat",
+      "title": "Cước taxi 4 chỗ Lado",
+      "url": "https://ladotaxi.com/",
+      "publisher": "Lado Taxi",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/vehicle_km",
+      "observedLower": 11800,
+      "observedUpper": 11800,
+      "scope": "Trang chính: cước km 4 chỗ; mở cửa 15.000đ; sau 26km 10.500đ/km.",
+      "limitations": "Đọc qua chỉ mục tìm kiếm trang chính. Chưa rõ km mở cửa bao gồm, thuế/phí và ngày hiệu lực; không dùng trang thử /trang-chu-copy/. Phạm vi cơ bản, không phải báo giá đặt xe.",
+      "use": "calibration",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "happyday-bike",
+      "title": "Giá thuê xe máy của Happy Day",
+      "url": "https://happydaytravel.com/thue-xe/thue-xe-may-da-lat",
+      "publisher": "Happy Day Travel",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/vehicle_day",
+      "observedLower": 100000,
+      "observedUpper": 150000,
+      "scope": "Bảng của chính Happy Day: xe số 100–120 nghìn, xe ga 120–150 nghìn/ngày.",
+      "limitations": "Chỉ dùng bảng của đơn vị, không dùng các cửa hàng được giới thiệu bên dưới. Không có ngày hiệu lực; ngày thuê thực tế phải hỏi lại. Xăng tặng kèm không được trừ trong dự trù.",
+      "use": "calibration",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "datanla-admission",
+      "title": "Tham quan khu Thác 1 Datanla",
+      "url": "https://dalattourist.com.vn/dat-ve/buoc1",
+      "publisher": "Dalattourist",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/person_ticket",
+      "observedLower": 80000,
+      "observedUpper": 80000,
+      "scope": "Vé tham quan Thác 1; xe trượt mua riêng.",
+      "limitations": "Đối chiếu mục vé tham quan qua chỉ mục nguồn chính thức và hồ sơ giá đã lưu 27/10. Chưa xác nhận thuế/phí, ngày hiệu lực, nhóm khách cụ thể. Chỉ dùng làm mốc ước lượng, không xuất giá đã xác minh.",
+      "use": "calibration",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "datanla-coaster",
+      "title": "Xe trượt Thác 1 một chiều",
+      "url": "https://dalattourist.com.vn/dat-ve/buoc1",
+      "publisher": "Dalattourist",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/person_ticket",
+      "observedLower": 110000,
+      "observedUpper": 110000,
+      "scope": "Dịch vụ mua thêm; vé tham quan tách riêng.",
+      "limitations": "Không gộp vào vé tham quan mặc định. Điều kiện chiều cao, cân nặng và thời điểm đặt phải kiểm tra riêng.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "langbiang-admission",
+      "title": "Vé tham quan núi Langbiang",
+      "url": "https://dalattourist.com.vn/dat-ve/buoc1",
+      "publisher": "Dalattourist",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/person_ticket",
+      "observedLower": 50000,
+      "observedUpper": 50000,
+      "scope": "Mức hiển thị của vé tham quan; xe lên Radar tính riêng.",
+      "limitations": "Chưa áp dụng tự động: phạm vi chuyến, nhóm khách và ngày hiệu lực chưa được xác nhận.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "breakfast-ohong",
+      "title": "Khoảng giá Bún bò O Hồng",
+      "url": "https://visitlamdong.vn/vi/bunbohueohong",
+      "publisher": "Trung tâm Xúc tiến Du lịch Lâm Đồng",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/menu_range_unspecified",
+      "observedLower": 30000,
+      "observedUpper": 40000,
+      "scope": "Trang địa điểm tại 3/2 Trần Quý Cáp.",
+      "limitations": "Không có đơn vị từng món hoặc ngày hiệu lực; chỉ để đối chiếu mức độ hợp lý, không coi là giá một bữa/người.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "breakfast-cong",
+      "title": "Khoảng giá Bún bò Công",
+      "url": "https://visitlamdong.vn/vi/buncong",
+      "publisher": "Trung tâm Xúc tiến Du lịch Lâm Đồng",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/menu_range_unspecified",
+      "observedLower": 40000,
+      "observedUpper": 90000,
+      "scope": "Trang địa điểm tại 14 Phù Đổng Thiên Vương.",
+      "limitations": "Không đồng nhất với bài năm 2018 ở địa chỉ khác; chưa có giá từng suất/ngày hiệu lực. Chưa dùng để thay bảng bữa sáng.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "meal-boilam",
+      "title": "Mức giá Cơm gà Bội Lâm",
+      "url": "https://visitlamdong.vn/vi/quancomgaboilam/bookingres",
+      "publisher": "Trung tâm Xúc tiến Du lịch Lâm Đồng",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/menu_range_unspecified",
+      "observedLower": 45000,
+      "observedUpper": 45000,
+      "scope": "Trang đặt bàn địa điểm 5 Yagout.",
+      "limitations": "Mức giá trên hồ sơ, chưa có đơn vị suất và ngày hiệu lực; không suy ra tổng bữa ăn của nhóm.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "meal-hienty",
+      "title": "Khoảng giá Hiền Ty",
+      "url": "https://visitlamdong.vn/vi/quanhienty",
+      "publisher": "Trung tâm Xúc tiến Du lịch Lâm Đồng",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/menu_range_unspecified",
+      "observedLower": 20000,
+      "observedUpper": 120000,
+      "scope": "Trang nhà hàng 39 Phù Đổng Thiên Vương.",
+      "limitations": "Khoảng thực đơn không tương đương chi phí/người; chỉ tham khảo.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "cafe-lavender",
+      "title": "Thực đơn đồ uống Lavender",
+      "url": "https://lavenderdalat.com/Lavendermenu.pdf",
+      "publisher": "Lavender Dalat",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/drink",
+      "observedLower": 79000,
+      "observedUpper": 89000,
+      "scope": "Chỉ mục PDF hiển thị cacao sữa 79 nghìn và cacao trứng 89 nghìn; phần này ghi gồm VAT.",
+      "limitations": "Mẫu đồ uống thuộc một cơ sở, không đại diện cà phê phổ thông hoặc Café Tùng/Là Việt. Không áp thuế ghi trên menu này cho nguồn khác.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "clay-old",
+      "title": "Khoảng giá Đường hầm điêu khắc",
+      "url": "https://visitlamdong.vn/vi/duonghamdieukhacdl",
+      "publisher": "Trung tâm Xúc tiến Du lịch Lâm Đồng",
+      "checkedOn": "2026-11-10",
+      "unit": "VND/unspecified",
+      "observedLower": 30000,
+      "observedUpper": 60000,
+      "scope": "Giá hiển thị trên trang địa danh.",
+      "limitations": "Không có ngày hiệu lực hoặc phân nhóm; có dấu hiệu trùng mức lịch sử. Giữ tham khảo, không dùng để thu hẹp dự trù.",
+      "use": "context_only",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    {
+      "id": "osrm-lake-clay",
+      "title": "Chặng hồ Tuyền Lâm đến Đường hầm điêu khắc — mẫu OSRM",
+      "url": "https://router.project-osrm.org/route/v1/driving/108.4372983,11.8995542;108.411257,11.88257?overview=false&steps=false",
+      "publisher": "OSRM public demo / OpenStreetMap",
+      "checkedOn": "2026-11-10",
+      "unit": "km/representative_straight_km",
+      "observedLower": 2.883,
+      "observedUpper": 2.883,
+      "scope": "Đường tham khảo 9,8184km tại cặp tọa độ mẫu; không phải khoảng cách đi bộ hoặc đường vào đã xác minh.",
+      "limitations": "Chỉ dùng làm mốc mở rộng hệ số chặng này, chưa có kiểm chứng độc lập. Không biết tuổi dữ liệu, giao thông hay quyền xe; không dùng thời gian OSRM để đặt tốc độ thực tế.",
+      "use": "calibration",
+      "reviewAfterDays": 90,
+      "publishedOn": null,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    }
+  ],
+  "priceEvidence": {
+    "taxi": [
+      "lado-4seat"
+    ],
+    "motorbike_rental": [
+      "happyday-bike"
+    ]
+  },
+  "placePrices": [
+    {
+      "name": "Thác Datanla",
+      "range": [
+        80000,
+        100000
+      ],
+      "referenceId": "datanla-admission",
+      "assumption": "Dự trù riêng vé tham quan Thác 1, lấy mốc niêm yết 80.000đ rồi thêm biên 25% do ứng dụng đặt. Tạm tính mọi khách theo mức người lớn để lập ngân sách; chưa xác định ưu đãi/trẻ em, thuế/phí và giá ngày đi. Không gồm xe trượt, zipline hoặc trò chơi mua thêm; đây không phải giá vé đã xác minh."
+    }
+  ],
+  "distanceRules": [
+    {
+      "from": "Hồ Tuyền Lâm",
+      "to": "Đường hầm điêu khắc Đà Lạt",
+      "fromLatitude": 11.8995542,
+      "fromLongitude": 108.4372983,
+      "toLatitude": 11.88257,
+      "toLongitude": 108.411257,
+      "maxEndpointKm": 0.3,
+      "lower": 2.4,
+      "upper": 3.2,
+      "referenceId": "osrm-lake-clay"
+    }
+  ]
+}

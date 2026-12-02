@@ -1,0 +1,83 @@
+[
+  {
+    "catalogId": 8,
+    "name": "Thiền viện Trúc Lâm",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/thienvientruclam",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / địa chỉ, thời gian tham quan và khuôn viên",
+      "sourceCheckedAt": "2026-11-15T13:02:00Z",
+      "note": "Đối chiếu đúng thiền viện trên đồi Phượng Hoàng cạnh hồ Tuyền Lâm. Trang giới thiệu ghi Trúc Lâm Yên Tử; chưa kết luận về cổng vào hay cách gọi tuyến tiếp cận.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": {
+        "startMinute": 420,
+        "endMinute": 1020,
+        "scopeNote": "Khung trên trang giới thiệu. Giờ đón khách và phạm vi mở cửa theo ngày cần xác nhận."
+      },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Gợi ý tham quan kiến trúc và ngắm cảnh trong khu vực dành cho khách trên đồi Phượng Hoàng cạnh hồ Tuyền Lâm. Tôn trọng nội quy thiền viện." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 90 phút. Lịch dùng thời lượng dự trù riêng theo khung giờ và khu vực tham quan." },
+        { "kind": "access", "text": "Nguồn địa danh ghi Trúc Lâm Yên Tử. Chưa đối chiếu cổng, bãi đỗ hoặc đoạn đi bộ, kể cả khi dịch vụ bản đồ trả về tên đường khác." }
+      ]
+    }
+  },
+  {
+    "catalogId": 9,
+    "name": "Hồ Tuyền Lâm",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/hotuyenlam",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / thời gian tham quan và phạm vi ven hồ",
+      "sourceCheckedAt": "2026-11-15T13:02:00Z",
+      "note": "Đối chiếu lại nguồn ngày 15/11. Tách tham quan ven hồ, bến thuyền và dịch vụ riêng.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": {
+        "startMinute": 420,
+        "endMinute": 1020,
+        "scopeNote": "Khung của trang địa danh. Bến thuyền, điểm ven hồ và từng cơ sở dịch vụ có thể có lịch riêng."
+      },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Gợi ý đi bộ và ngắm cảnh ven hồ. Du thuyền và các dịch vụ quanh hồ cần chọn đúng cơ sở và xác nhận giờ, giá riêng." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 60 phút. Ứng dụng dự trù theo đoạn ven hồ đã chọn và nhịp độ chuyến đi." },
+        { "kind": "access", "text": "Tọa độ đại diện của hồ và đường nối bãi đỗ chưa xác minh điểm đến cụ thể, quyền ô tô hoặc thời gian đi bộ." }
+      ]
+    }
+  },
+  {
+    "catalogId": 39,
+    "name": "Thác Prenn",
+    "draft": {
+      "sourceUrl": "https://visitlamdong.vn/vi/thacprenn",
+      "serviceScope": "reference_visiting",
+      "locator": "Giới thiệu / giờ, giá và thời gian tham quan",
+      "sourceCheckedAt": "2026-11-15T13:02:00Z",
+      "note": "Đối chiếu trang địa danh Thác Prenn, phân biệt với Datanla và khu du lịch hồ Prenn. Giá chỉ là trường hiển thị của cổng du lịch.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "reportedHours": {
+        "startMinute": 360,
+        "endMinute": 1050,
+        "scopeNote": "Khung đăng trên cổng du lịch. Chưa đối chiếu với lịch nhận khách của nhà vận hành theo ngày."
+      },
+      "referenceFacts": [
+        { "kind": "scope", "text": "Gợi ý ngắm thác và cảnh quan rừng thông. Hỏi riêng tình trạng hoạt động của các trò chơi hoặc dịch vụ muốn sử dụng." },
+        { "kind": "duration", "text": "Cổng du lịch gợi ý 120 phút. Thời lượng xếp lịch của ứng dụng có thể khác theo lịch di chuyển và hoạt động đã chọn." },
+        { "kind": "price", "text": "Cổng du lịch hiển thị 30.000đ. Chưa rõ loại vé, đối tượng, hạng dịch vụ hay ngày hiệu lực, nên chưa tính vào dự trù cho nhóm." }
+      ]
+    }
+  },
+  {
+    "catalogId": 39,
+    "name": "Thác Prenn",
+    "draft": {
+      "sourceUrl": "https://congbao.lamdong.gov.vn/congbao/congbao.nsf/D6BF83BD2FAB908647258E1900192840/%24file/2.%202786%20Q%C4%90-UBND_signed.pdf",
+      "serviceScope": "reference_visiting",
+      "locator": "Danh mục dự án du lịch / Khu du lịch thác Prenn và Du lịch hồ Prenn",
+      "sourceCheckedAt": "2026-11-15T13:02:00Z",
+      "note": "Nguồn quy hoạch phân biệt Khu du lịch thác Prenn với Khu du lịch hồ Prenn. Cách ghi địa bàn của nguồn quy hoạch khác cổng du lịch; không dùng để sửa địa chỉ danh mục.",
+      "hours": { "pattern": "unknown", "timezone": "Asia/Ho_Chi_Minh", "windows": [] },
+      "referenceFacts": [
+        { "kind": "access", "text": "Phụ lục quy hoạch liệt kê Khu du lịch thác Prenn ở xã Hiệp Thạnh, riêng với Khu du lịch hồ Prenn. Cổng du lịch ghi địa chỉ theo đèo Prenn, phường Xuân Hương - Đà Lạt. Cần xác nhận đúng cổng và bãi đỗ trước khi chọn đường đi." }
+      ]
+    }
+  }
+]

@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<NuGetAuditLevel>moderate</NuGetAuditLevel>
+		<NoWarn>$(NoWarn);NU1901</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="../travel_planner_web/src/lib/provinces.json" LogicalName="TravelPlannerAPI.Data.provinces.json" />
+		<EmbeddedResource Include="Data/dalat-experience-profiles.json" LogicalName="TravelPlannerAPI.Data.dalat-experience-profiles.json" />
+		<EmbeddedResource Include="Data/nha-trang-activity-profiles.json" LogicalName="TravelPlannerAPI.Data.nha-trang-activity-profiles.json" />
+		<EmbeddedResource Include="Data/nha-trang-estimate-profile.json" LogicalName="TravelPlannerAPI.Data.nha-trang-estimate-profile.json" />
+		<EmbeddedResource Include="Data/nha-trang-schedule-profile.json" LogicalName="TravelPlannerAPI.Data.nha-trang-schedule-profile.json" />
+		<EmbeddedResource Include="Data/dalat-estimate-profile.json" LogicalName="TravelPlannerAPI.Data.dalat-estimate-profile.json" />
+		<EmbeddedResource Include="../docs/travel-kg-ontology.v1.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.ontology.json" />
+		<EmbeddedResource Include="../docs/travel-kg-ontology.v1.1.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.ontology.v1_1.json" />
+		<EmbeddedResource Include="../docs/travel-kg-ontology.v1.2.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.ontology.v1_2.json" />
+		<EmbeddedResource Include="Data/kg42-dalat-operating-pilot.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.operating-pilot.json" />
+		<EmbeddedResource Include="Data/kg45-dalat-data-quality.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.data-quality.json" />
+		<EmbeddedResource Include="Data/kg45-dalat-data-quality-20261109.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.data-quality-20261109.json" />
+		<EmbeddedResource Include="Data/kg45-identity-sample-20261109.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.identity-sample-20261109.json" />
+		<EmbeddedResource Include="Data/kg45-southern-references-20261115.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.southern-references-20261115.json" />
+		<EmbeddedResource Include="Data/kg45-city-references-20261116.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.city-references-20261116.json" />
+		<EmbeddedResource Include="Data/kg435-dalat-pricing-pilot.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.pricing-pilot.json" />
+		<EmbeddedResource Include="Data/kg44-access-source-pilot.json" LogicalName="TravelPlannerAPI.KnowledgeGraph.access-source-pilot.json" />
+		<EmbeddedResource Include="Data/dalat-places.json" />
+		<EmbeddedResource Include="Data/dalat-map-points.json" />
+		<EmbeddedResource Include="Data/dalat-catalog-seed.json" />
+		<EmbeddedResource Include="../docs/evidence/danang-kg-preview-20261116/museums.json" LogicalName="TravelPlannerAPI.Data.danang-museum-review.json" />
+		<PackageReference Include="SkiaSharp" Version="4.153.1" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.153.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+		
+		<PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
+		<PackageReference Include="CsvHelper" Version="33.1.0" />
+
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+		<PackageReference Include="Scalar.AspNetCore" Version="2.18.3" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.11" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.11">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+	</ItemGroup>
+
+</Project>

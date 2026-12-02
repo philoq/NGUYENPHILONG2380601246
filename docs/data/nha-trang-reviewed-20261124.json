@@ -1,0 +1,255 @@
+{
+  "editorUsername": "longnqq",
+  "items": [
+    {
+      "draft": {
+        "name": "Tháp Bà Pô Nagar",
+        "address": "Đường Hai Tháng Tư, Vĩnh Phước, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "aliases": [
+          "Tháp Bà Ponagar",
+          "Tháp Bà Po Nagar"
+        ],
+        "sourceUrl": "https://dulichso.khanhhoa.gov.vn/article/thap-ba-po-nagar-77f",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-ponagar-v1",
+        "latitude": 12.2653881,
+        "longitude": 109.1953945
+      },
+      "approve": true,
+      "reviewNote": "Đối chiếu tên và địa chỉ theo trang địa danh chính thức; không đưa số nhà từ nguồn khác vào. Chưa xác minh giờ/giá/cổng vào."
+    },
+    {
+      "draft": {
+        "name": "Hòn Chồng",
+        "address": "Hòn Chồng, Vĩnh Phước, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "aliases": [
+          "Danh thắng Hòn Chồng"
+        ],
+        "sourceUrl": "https://dulichso.khanhhoa.gov.vn/en/article/hon-chong-promontory-a0a",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-honchong-v1",
+        "latitude": 12.274404033311,
+        "longitude": 109.200144564589
+      },
+      "approve": true,
+      "reviewNote": "Điểm đại diện Hòn Chồng trong danh thắng Hòn Chồng–Hòn Đỏ; không dùng Hòn Đỏ làm tên thay thế. Chưa xác minh giờ/giá/cổng vào."
+    },
+    {
+      "draft": {
+        "name": "Nhà thờ Núi Nha Trang",
+        "address": "31A Thái Nguyên, Phước Tân, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "houseNumber": "31A",
+        "street": "Thái Nguyên",
+        "aliases": [
+          "Nhà thờ chính tòa Kitô Vua Nha Trang",
+          "Nhà thờ Đá Nha Trang"
+        ],
+        "sourceUrl": "https://dulichso.khanhhoa.gov.vn/en/article/cathedral-parish-nui-church-7ee",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-cathedral-v1",
+        "latitude": 12.246825238,
+        "longitude": 109.188154254
+      },
+      "approve": true,
+      "reviewNote": "Tên Việt theo nhận diện địa danh, địa chỉ theo mục Address 31A Thái Nguyên. Không thêm lỗi chính tả Nhà thầu Núi thành alias. Chưa xác minh giờ/giá/cổng vào."
+    },
+    {
+      "draft": {
+        "name": "Tháp Trầm Hương",
+        "address": "Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "street": "Trần Phú",
+        "aliases": [],
+        "sourceUrl": "https://dulichso.khanhhoa.gov.vn/article/thap-tram-huong-94a",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-tramhuong-v1",
+        "latitude": 12.240466138,
+        "longitude": 109.196684866
+      },
+      "approve": true,
+      "reviewNote": "Địa danh công trình Tháp Trầm Hương; không gộp cả bãi biển hoặc quảng trường vào danh tính này. Chưa xác minh giờ/giá/cổng vào."
+    },
+    {
+      "draft": {
+        "name": "Cộng Cà Phê – Nguyễn Thiện Thuật",
+        "address": "97 Nguyễn Thiện Thuật, Phường Nha Trang, Tỉnh Khánh Hoà",
+        "city": "Nha Trang",
+        "kind": "cafe",
+        "houseNumber": "97",
+        "street": "Nguyễn Thiện Thuật",
+        "aliases": [
+          "Cộng Cà Phê 97 Nguyễn Thiện Thuật"
+        ],
+        "sourceUrl": "https://congcaphe.com/store-detail/nha-trang/472/cong-ca-phe-nguyen-thien-thuat",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-cong-ntt-v1"
+      },
+      "approve": true,
+      "reviewNote": "Đúng chi nhánh 97 Nguyễn Thiện Thuật trên website thương hiệu; không gộp với Nguyễn Chánh/Cam Ranh. Chưa xác minh giờ/giá ngày đi."
+    },
+    {
+      "draft": {
+        "name": "Highlands Coffee – Vincom Nha Trang",
+        "address": "Gian hàng L1-05, tầng L1, TTTM Vincom, 44-46 Lê Thánh Tôn, Lộc Thọ, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "cafe",
+        "houseNumber": "44-46",
+        "street": "Lê Thánh Tôn",
+        "aliases": [
+          "Highlands Coffee Vincom Nha Trang"
+        ],
+        "sourceUrl": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang/22/vincom-nha-trang.html",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-highlands-vincom-v1"
+      },
+      "approve": true,
+      "reviewNote": "Đúng chi nhánh Vincom, gian hàng L1-05. Giữ địa chỉ theo nguồn, không suy thành cửa hàng ở Trần Phú. Chưa xác minh giờ/giá ngày đi."
+    },
+    {
+      "draft": {
+        "name": "Highlands Coffee – Panorama Nha Trang",
+        "address": "02 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "cafe",
+        "houseNumber": "02",
+        "street": "Hùng Vương",
+        "aliases": [
+          "Highlands Coffee Panorama Nha Trang"
+        ],
+        "sourceUrl": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang/599/highlands-coffee-panorama-nha-trang.html",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-highlands-panorama-v1"
+      },
+      "approve": true,
+      "reviewNote": "Đúng chi nhánh Panorama 02 Hùng Vương theo website thương hiệu, tách riêng Vincom. Chưa xác minh giờ/giá ngày đi."
+    },
+    {
+      "draft": {
+        "name": "Louisiane Brewhouse",
+        "address": "Lô 29 công viên Trần Phú, Nha Trang, Việt Nam",
+        "city": "Nha Trang",
+        "kind": "restaurant",
+        "street": "Trần Phú",
+        "aliases": [
+          "Lousiane Brewhouse"
+        ],
+        "sourceUrl": "https://louisianebrewhouse.com.vn/lien-he-voi-chung-toi/",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-louisiane-v1"
+      },
+      "approve": true,
+      "reviewNote": "Đối chiếu tên thương hiệu và địa chỉ Lot 29 Tran Phu Park theo trang liên hệ, xác nhận thêm trong CSDL du lịch quốc gia. Chưa xác minh giờ/giá ngày đi."
+    },
+    {
+      "draft": {
+        "name": "Sailing Club Nha Trang",
+        "address": "72-74 Trần Phú, Lộc Thọ, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "restaurant",
+        "houseNumber": "72-74",
+        "street": "Trần Phú",
+        "aliases": [],
+        "sourceUrl": "https://sailingclubnhatrang.com/news/",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-sailingclub-v1"
+      },
+      "approve": true,
+      "reviewNote": "Tên và địa chỉ theo trang thương hiệu, tách khỏi dịch vụ Sailing Club Divers. Không coi giờ hoạt động quán là giờ mọi dịch vụ. Chưa xác minh giờ/giá ngày đi."
+    },
+    {
+      "draft": {
+        "name": "Ngon Gallery Nha Trang",
+        "address": "Tầng 2, Citadines Bayfront, 62 Trần Phú, Lộc Thọ, Nha Trang",
+        "city": "Nha Trang",
+        "kind": "restaurant",
+        "houseNumber": "62",
+        "street": "Trần Phú",
+        "aliases": [],
+        "sourceUrl": "https://ngongalleryvn.com/lien-he/",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-ngongallery-v1"
+      },
+      "approve": true,
+      "reviewNote": "Địa chỉ trang liên hệ được đối chiếu thêm trên menu chính thức; tầng 2 Citadines Bayfront. Chưa xác minh giờ/giá ngày đi."
+    },
+    {
+      "draft": {
+        "name": "Chùa Long Sơn Nha Trang",
+        "address": "Đường 23 Tháng 10, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "aliases": [
+          "Chùa Phật Trắng Nha Trang"
+        ],
+        "sourceUrl": "https://dulichso.khanhhoa.gov.vn/en/article/long-son-pagoda-b4e",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_only",
+        "seedKey": "nt-pilot-longson-held-v1"
+      },
+      "approve": false,
+      "reviewNote": "Giữ chờ đối chiếu: trang du lịch ghi 22 đường 23/10; website GHPGVN Khánh Hòa ghi trụ sở chùa số 20. Chưa xác định khác cổng/văn phòng hay dữ liệu cũ, không chọn một số nhà để duyệt."
+    },
+    {
+      "draft": {
+        "name": "Chợ Đầm Nha Trang",
+        "address": "Bến Chợ, Vạn Thạnh, Nha Trang",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "aliases": [],
+        "sourceUrl": "https://dulichso.khanhhoa.gov.vn/article/cho-dam-nha-trang-ngoi-cho-bieu-tuong-nua-the-ky-18b",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_only",
+        "seedKey": "nt-pilot-dammarket-held-v1"
+      },
+      "approve": false,
+      "reviewNote": "Giữ chờ đối chiếu khu chợ cũ/mới và điểm khách được vào; Báo Khánh Hòa có thông báo di dời 31/03/2025. Chưa tự gộp khuôn viên và công trình chợ tròn."
+    },
+    {
+      "draft": {
+        "name": "Viện Hải dương học – khu tham quan",
+        "address": "01 Cầu Đá, Nha Trang, Khánh Hòa",
+        "city": "Nha Trang",
+        "kind": "attraction",
+        "aliases": [],
+        "sourceUrl": "https://vnio.org.vn/",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_only",
+        "seedKey": "nt-pilot-oceanography-held-v1"
+      },
+      "approve": false,
+      "reviewNote": "Giữ đối chiếu: website Viện ghi 01 Cầu Đá; trang du lịch bb4 có metadata 89 Trần Phú nhưng nội dung ghi 01 Cầu Đá. Cần tách khu tham quan/bảo tàng với toàn Viện và đối chiếu điểm đại diện trước khi duyệt."
+    },
+    {
+      "draft": {
+        "name": "Costa Seafood",
+        "address": "32-34 Trần Phú, Phường Nha Trang, Tỉnh Khánh Hòa, Việt Nam",
+        "city": "Nha Trang",
+        "kind": "restaurant",
+        "aliases": [],
+        "sourceUrl": "https://costaseafood.com.vn/vi/ve-chung-toi",
+        "sourceReviewedOn": "2026-11-24",
+        "verificationScope": "name_address",
+        "seedKey": "nt-pilot-costa-held-v1"
+      },
+      "approve": false,
+      "reviewNote": "Giữ lại, không đưa vào AI: website chính thức thông báo tạm đóng từ 04/09/2026, dự kiến mở lại 16/12/2026. Dự kiến không phải xác nhận đã hoạt động; phải kiểm tra lại trước công bố."
+    }
+  ]
+}

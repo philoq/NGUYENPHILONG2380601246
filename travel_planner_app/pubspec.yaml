@@ -1,0 +1,52 @@
+name: travel_planner_app
+description: A new Flutter project.
+
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.17.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # HTTP
+  http: ^1.2.0
+ 
+  # Auth & Storage (BẢO MẬT)
+  flutter_secure_storage: ^9.0.0   # Thay thế shared_preferences cho token/userId
+ 
+  # UI
+  google_fonts: ^6.1.0             # Font Nunito cho toàn bộ app
+ 
+  # Image
+  image_picker: ^1.0.7
+ 
+  # Maps
+  google_maps_flutter: ^2.5.0
+ 
+  # Legacy (có thể giữ nếu còn dùng ở nơi khác, không cần cho auth nữa)
+  shared_preferences: ^2.2.2
+  
+  cupertino_icons: ^1.0.2
+  signalr_netcore: ^1.4.4
+  geolocator: ^14.0.2
+  sqflite: ^2.4.2+1
+  path: ^1.9.1
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo.png"

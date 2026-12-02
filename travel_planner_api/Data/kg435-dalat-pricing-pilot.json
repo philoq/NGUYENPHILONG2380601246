@@ -1,0 +1,319 @@
+{
+  "items": [
+    {
+      "draft": {
+        "sourceReviewFlags": [],
+        "price": {
+          "bookingChannel": "dalattourist-online",
+          "basis": "listed",
+          "priceKind": "exact",
+          "participantCategory": "adult",
+          "tax": "unknown",
+          "chargeUnit": "per_person",
+          "currencyCode": "VND",
+          "mandatory": true,
+          "inclusions": "Tham quan khu vực Thác 1; xe trượt mua riêng.",
+          "item": "Vé tham quan Thác 1 Datanla · adult",
+          "amount": 80000.0
+        },
+        "sourceUrl": "https://dalattourist.com.vn/dat-ve/buoc1",
+        "terms": {
+          "itemKey": "service:admission-thac1",
+          "feesState": "unknown",
+          "componentsState": "unknown",
+          "serviceScope": "visiting",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "eligibilityState": "unknown"
+        },
+        "note": "Dữ liệu giá từ sản phẩm #5, slug ve-tham-quan-thac-datanla. Nguồn chưa công bố đủ ngày hiệu lực và thuế/phí.",
+        "sourceCheckedAt": "2026-10-27T20:38:24.9234089+07:00",
+        "components": [],
+        "rules": [],
+        "offerKey": "dalattourist-ve-tham-quan-thac-datanla-adult",
+        "entityId": "00000000-0000-0000-0000-000000000000"
+      },
+      "catalogId": 7,
+      "name": "Thác Datanla"
+    },
+    {
+      "draft": {
+        "sourceReviewFlags": [],
+        "price": {
+          "bookingChannel": "dalattourist-online",
+          "basis": "listed",
+          "priceKind": "exact",
+          "participantCategory": "child",
+          "tax": "unknown",
+          "chargeUnit": "per_person",
+          "currencyCode": "VND",
+          "mandatory": true,
+          "inclusions": "Tham quan khu vực Thác 1; xe trượt mua riêng.",
+          "item": "Vé tham quan Thác 1 Datanla · child",
+          "amount": 50000.0
+        },
+        "sourceUrl": "https://dalattourist.com.vn/dat-ve/buoc1",
+        "terms": {
+          "itemKey": "service:admission-thac1",
+          "feesState": "unknown",
+          "componentsState": "unknown",
+          "serviceScope": "visiting",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "eligibilityState": "rules"
+        },
+        "note": "Dữ liệu giá từ sản phẩm #5, slug ve-tham-quan-thac-datanla. Nguồn chưa công bố đủ ngày hiệu lực và thuế/phí. Ngưỡng trẻ em 100 đến dưới 140 cm được biểu diễn cho đầu vào cm nguyên.",
+        "sourceCheckedAt": "2026-10-27T20:38:24.9234089+07:00",
+        "components": [],
+        "rules": [
+          {
+            "minHeightCm": 100,
+            "maxHeightCm": 139
+          }
+        ],
+        "offerKey": "dalattourist-ve-tham-quan-thac-datanla-child",
+        "entityId": "00000000-0000-0000-0000-000000000000"
+      },
+      "catalogId": 7,
+      "name": "Thác Datanla"
+    },
+    {
+      "draft": {
+        "sourceReviewFlags": [
+          "unsupported_conditions"
+        ],
+        "price": {
+          "bookingChannel": "dalattourist-online",
+          "basis": "listed",
+          "priceKind": "exact",
+          "participantCategory": "adult",
+          "tax": "unknown",
+          "chargeUnit": "per_person",
+          "currencyCode": "VND",
+          "mandatory": false,
+          "inclusions": "Vé xe trượt khứ hồi; cần mua thêm vé tham quan Thác 1.",
+          "item": "Xe trượt Thác 1 khứ hồi · adult",
+          "amount": 130000.0
+        },
+        "sourceUrl": "https://dalattourist.com.vn/dat-ve/buoc1",
+        "terms": {
+          "itemKey": "service:coaster-thac1-roundtrip",
+          "feesState": "unknown",
+          "componentsState": "unknown",
+          "serviceScope": "visiting",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "eligibilityState": "unknown"
+        },
+        "note": "Dữ liệu giá từ sản phẩm #4, slug xe-truot-thac-1-khu-hoi. Nguồn chưa công bố đủ ngày hiệu lực và thuế/phí. Điều kiện đi kèm người lớn, cân nặng/vòng bụng và an toàn chưa được bộ quy tắc hiện tại hỗ trợ.",
+        "sourceCheckedAt": "2026-10-27T20:38:24.9234089+07:00",
+        "components": [
+          {
+            "quantity": 1,
+            "role": "required_extra",
+            "componentKey": "service:admission-thac1"
+          }
+        ],
+        "rules": [],
+        "offerKey": "dalattourist-xe-truot-thac-1-khu-hoi-adult",
+        "entityId": "00000000-0000-0000-0000-000000000000"
+      },
+      "catalogId": 7,
+      "name": "Thác Datanla"
+    },
+    {
+      "draft": {
+        "sourceReviewFlags": [
+          "unsupported_conditions"
+        ],
+        "price": {
+          "bookingChannel": "dalattourist-online",
+          "basis": "listed",
+          "priceKind": "exact",
+          "participantCategory": "child",
+          "tax": "unknown",
+          "chargeUnit": "per_person",
+          "currencyCode": "VND",
+          "mandatory": false,
+          "inclusions": "Vé xe trượt khứ hồi; cần mua thêm vé tham quan Thác 1.",
+          "item": "Xe trượt Thác 1 khứ hồi · child",
+          "amount": 90000.0
+        },
+        "sourceUrl": "https://dalattourist.com.vn/dat-ve/buoc1",
+        "terms": {
+          "itemKey": "service:coaster-thac1-roundtrip",
+          "feesState": "unknown",
+          "componentsState": "unknown",
+          "serviceScope": "visiting",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "eligibilityState": "rules"
+        },
+        "note": "Dữ liệu giá từ sản phẩm #4, slug xe-truot-thac-1-khu-hoi. Nguồn chưa công bố đủ ngày hiệu lực và thuế/phí. Ngưỡng trẻ em 100 đến dưới 140 cm được biểu diễn cho đầu vào cm nguyên. Điều kiện đi kèm người lớn, cân nặng/vòng bụng và an toàn chưa được bộ quy tắc hiện tại hỗ trợ.",
+        "sourceCheckedAt": "2026-10-27T20:38:24.9234089+07:00",
+        "components": [
+          {
+            "quantity": 1,
+            "role": "required_extra",
+            "componentKey": "service:admission-thac1"
+          }
+        ],
+        "rules": [
+          {
+            "minHeightCm": 100,
+            "maxHeightCm": 139
+          }
+        ],
+        "offerKey": "dalattourist-xe-truot-thac-1-khu-hoi-child",
+        "entityId": "00000000-0000-0000-0000-000000000000"
+      },
+      "catalogId": 7,
+      "name": "Thác Datanla"
+    },
+    {
+      "draft": {
+        "sourceReviewFlags": [
+          "unsupported_conditions"
+        ],
+        "price": {
+          "bookingChannel": "dalattourist-online",
+          "basis": "listed",
+          "priceKind": "exact",
+          "participantCategory": "adult",
+          "tax": "unknown",
+          "chargeUnit": "per_person",
+          "currencyCode": "VND",
+          "mandatory": false,
+          "inclusions": "Xe trượt Thác 3 khứ hồi; chưa đối chiếu đầy đủ các khoản bao gồm.",
+          "item": "Xe trượt Thác 3 khứ hồi · adult",
+          "amount": 250000.0
+        },
+        "sourceUrl": "https://dalattourist.com.vn/dat-ve/buoc1",
+        "terms": {
+          "itemKey": "service:coaster-thac3-roundtrip",
+          "feesState": "unknown",
+          "componentsState": "unknown",
+          "serviceScope": "visiting",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "eligibilityState": "unknown"
+        },
+        "note": "Dữ liệu giá từ sản phẩm #3, slug xe-truot-thac-3-khu-hoi. Nguồn chưa công bố đủ ngày hiệu lực và thuế/phí. Điều kiện đi kèm người lớn, cân nặng/vòng bụng và an toàn chưa được bộ quy tắc hiện tại hỗ trợ.",
+        "sourceCheckedAt": "2026-10-27T20:38:24.9234089+07:00",
+        "components": [],
+        "rules": [],
+        "offerKey": "dalattourist-xe-truot-thac-3-khu-hoi-adult",
+        "entityId": "00000000-0000-0000-0000-000000000000"
+      },
+      "catalogId": 7,
+      "name": "Thác Datanla"
+    },
+    {
+      "draft": {
+        "sourceReviewFlags": [
+          "unsupported_conditions"
+        ],
+        "price": {
+          "bookingChannel": "dalattourist-online",
+          "basis": "listed",
+          "priceKind": "exact",
+          "participantCategory": "child",
+          "tax": "unknown",
+          "chargeUnit": "per_person",
+          "currencyCode": "VND",
+          "mandatory": false,
+          "inclusions": "Xe trượt Thác 3 khứ hồi; chưa đối chiếu đầy đủ các khoản bao gồm.",
+          "item": "Xe trượt Thác 3 khứ hồi · child",
+          "amount": 150000.0
+        },
+        "sourceUrl": "https://dalattourist.com.vn/dat-ve/buoc1",
+        "terms": {
+          "itemKey": "service:coaster-thac3-roundtrip",
+          "feesState": "unknown",
+          "componentsState": "unknown",
+          "serviceScope": "visiting",
+          "timezone": "Asia/Ho_Chi_Minh",
+          "eligibilityState": "rules"
+        },
+        "note": "Dữ liệu giá từ sản phẩm #3, slug xe-truot-thac-3-khu-hoi. Nguồn chưa công bố đủ ngày hiệu lực và thuế/phí. Ngưỡng trẻ em 100 đến dưới 140 cm được biểu diễn cho đầu vào cm nguyên. Điều kiện đi kèm người lớn, cân nặng/vòng bụng và an toàn chưa được bộ quy tắc hiện tại hỗ trợ.",
+        "sourceCheckedAt": "2026-10-27T20:38:24.9234089+07:00",
+        "components": [],
+        "rules": [
+          {
+            "minHeightCm": 100,
+            "maxHeightCm": 139
+          }
+        ],
+        "offerKey": "dalattourist-xe-truot-thac-3-khu-hoi-child",
+        "entityId": "00000000-0000-0000-0000-000000000000"
+      },
+      "catalogId": 7,
+      "name": "Thác Datanla"
+    },
+    {
+      "name": "Marigold Hotel Dalat",
+      "catalogId": 25,
+      "draft": {
+        "terms": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "feesState": "unknown",
+          "serviceScope": "lodging",
+          "itemKey": "service:superior-double",
+          "eligibilityState": "unknown",
+          "componentsState": "unknown"
+        },
+        "price": {
+          "priceKind": "from",
+          "item": "Superior Double · giá từ",
+          "inclusions": "Phòng Superior Double mỗi đêm; các khoản bao gồm chưa được xác nhận.",
+          "chargeUnit": "per_room_per_night",
+          "tax": "unknown",
+          "amount": 880000,
+          "currencyCode": "VND",
+          "participantCategory": "unknown",
+          "mandatory": null,
+          "basis": "listed"
+        },
+        "rules": [],
+        "sourceCheckedAt": "2026-10-27T13:39:05.2178076+00:00",
+        "sourceReviewFlags": [],
+        "note": "Trang cơ sở hiển thị giá từ cho hạng Superior Double. Chưa có ngày áp dụng, sức chứa và thuế/phí rõ ràng; không phải báo giá cho ngày lưu trú cụ thể.",
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "sourceUrl": "https://www.marigoldhotel.vn/",
+        "offerKey": "marigold-superior-double-from",
+        "components": []
+      }
+    },
+    {
+      "name": "Ana Mandara Villas Dalat",
+      "catalogId": 22,
+      "draft": {
+        "terms": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "feesState": "unknown",
+          "serviceScope": "dining",
+          "itemKey": "service:afternoon-tea",
+          "eligibilityState": "unknown",
+          "componentsState": "unknown"
+        },
+        "price": {
+          "priceKind": "exact",
+          "item": "Afternoon Tea",
+          "inclusions": "Trà chiều; chi tiết món và điều kiện áp dụng cần xác nhận.",
+          "chargeUnit": "per_person",
+          "tax": "unknown",
+          "amount": 299000,
+          "currencyCode": "VND",
+          "participantCategory": "unknown",
+          "mandatory": false,
+          "basis": "listed"
+        },
+        "rules": [],
+        "sourceCheckedAt": "2026-10-27T13:39:05.2178076+00:00",
+        "sourceReviewFlags": [
+          "source_integrity_review_required"
+        ],
+        "note": "Trang sản phẩm công bố trà chiều theo người. Chưa có ngày hiệu lực, nhóm khách và thuế/phí đầy đủ. Trang chủ cùng miền có liên kết ngoài bất thường; cần kiểm tra tính toàn vẹn nguồn trước công bố.",
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "sourceUrl": "https://anamandara-resort.com/fb-offers/afternoon-tea/",
+        "offerKey": "ana-afternoon-tea",
+        "components": []
+      }
+    }
+  ]
+}

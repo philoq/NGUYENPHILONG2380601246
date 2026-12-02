@@ -1,0 +1,193 @@
+{
+  "heldFeatures": [
+    {
+      "connectedHighways": [
+        "footway"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/13041587629",
+      "duplicateNodeIds": [
+        13041587647
+      ],
+      "locked": false,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 13041587629
+    },
+    {
+      "connectedHighways": [],
+      "sourceUrl": "https://www.openstreetmap.org/node/13041587647",
+      "duplicateNodeIds": [
+        13041587629
+      ],
+      "locked": false,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 13041587647
+    },
+    {
+      "connectedHighways": [
+        "steps",
+        "footway"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/13041587650",
+      "duplicateNodeIds": [],
+      "locked": false,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 13041587650
+    },
+    {
+      "connectedHighways": [
+        "steps"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/14089331168",
+      "duplicateNodeIds": [],
+      "locked": true,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 14089331168
+    },
+    {
+      "connectedHighways": [
+        "steps"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/14089331169",
+      "duplicateNodeIds": [],
+      "locked": true,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 14089331169
+    },
+    {
+      "connectedHighways": [
+        "footway"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/14089416598",
+      "duplicateNodeIds": [],
+      "locked": false,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 14089416598
+    },
+    {
+      "connectedHighways": [
+        "footway"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/14089424513",
+      "duplicateNodeIds": [],
+      "locked": false,
+      "disposition": "held_not_car_endpoint",
+      "nodeId": 14089424513
+    }
+  ],
+  "sourceCheckedAt": "2026-10-28T02:52:26.5513590Z",
+  "schema": "kg4-access-source-pilot-v1",
+  "attribution": "© OpenStreetMap contributors · ODbL",
+  "items": [
+    {
+      "name": "Thác Datanla",
+      "proof": {
+        "nodeId": 13727549891,
+        "datasetTimestamp": "2026-10-28T02:48:20Z",
+        "highway": "service",
+        "bindingVerified": false,
+        "nodeVersion": 1,
+        "nodeChangedAt": "2026-04-13T13:40:36Z",
+        "sharedNode": true,
+        "contextUrl": "https://visitlamdong.vn/vi/thacdatanla",
+        "parkingWayVersion": 2,
+        "parkingWayId": 469579002,
+        "roadWayVersion": 5,
+        "roadWayId": 469579003
+      },
+      "draft": {
+        "validFrom": null,
+        "validTo": null,
+        "status": "unknown",
+        "longitude": 108.4497943,
+        "sourceCheckedAt": "2026-10-28T02:52:26.5513590Z",
+        "accessKey": "osm-node-13727549891-parking-candidate",
+        "walkMinutes": null,
+        "positionRole": "parking",
+        "label": "Ứng viên đường vào bãi đỗ gần Datanla",
+        "sourceUrl": "https://www.openstreetmap.org/node/13727549891",
+        "kind": "parking",
+        "conditions": "Chưa xác nhận quyền ô tô tiếp cận, chiều đi và quan hệ bãi đỗ với địa điểm.",
+        "conditionState": "unknown",
+        "latitude": 11.9032867,
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "note": "Ứng viên đối chiếu, chưa xác nhận phục vụ địa điểm này. OSM node/13727549891 v1 thuộc biên way/469579002 v2 và đường way/469579003 v5; không phải tâm bãi đỗ. Mốc dữ liệu Overpass: 2026-10-28T02:48:20.0000000Z. Tags chưa xác nhận quyền ô tô, chiều vào/ra hoặc thời lượng đi bộ. Không có khoảng hiệu lực. Trang du lịch https://visitlamdong.vn/vi/thacdatanla xác nhận bối cảnh địa danh, không xác nhận đúng nút đường này. © OpenStreetMap contributors.",
+        "mode": "unknown"
+      },
+      "catalogId": 7
+    },
+    {
+      "name": "Thiền viện Trúc Lâm",
+      "proof": {
+        "nodeId": 13742577668,
+        "datasetTimestamp": "2026-10-28T02:48:20Z",
+        "highway": "service",
+        "bindingVerified": false,
+        "nodeVersion": 1,
+        "nodeChangedAt": "2026-04-19T12:41:57Z",
+        "sharedNode": true,
+        "contextUrl": "https://visitlamdong.vn/vi/thienvientruclam",
+        "parkingWayVersion": 2,
+        "parkingWayId": 1501063492,
+        "roadWayVersion": 5,
+        "roadWayId": 774894430
+      },
+      "draft": {
+        "validFrom": null,
+        "validTo": null,
+        "status": "unknown",
+        "longitude": 108.4372121,
+        "sourceCheckedAt": "2026-10-28T02:52:26.5513590Z",
+        "accessKey": "osm-node-13742577668-parking-candidate",
+        "walkMinutes": null,
+        "positionRole": "parking",
+        "label": "Ứng viên đường vào bãi đỗ phía đông Trúc Lâm",
+        "sourceUrl": "https://www.openstreetmap.org/node/13742577668",
+        "kind": "parking",
+        "conditions": "Chưa xác nhận quyền ô tô tiếp cận, chiều đi và quan hệ bãi đỗ với địa điểm.",
+        "conditionState": "unknown",
+        "latitude": 11.9037729,
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "note": "Ứng viên đối chiếu, chưa xác nhận phục vụ địa điểm này. OSM node/13742577668 v1 thuộc biên way/1501063492 v2 và đường way/774894430 v5; không phải tâm bãi đỗ. Mốc dữ liệu Overpass: 2026-10-28T02:48:20.0000000Z. Tags chưa xác nhận quyền ô tô, chiều vào/ra hoặc thời lượng đi bộ. Không có khoảng hiệu lực. Trang du lịch https://visitlamdong.vn/vi/thienvientruclam xác nhận bối cảnh địa danh, không xác nhận đúng nút đường này. © OpenStreetMap contributors.",
+        "mode": "unknown"
+      },
+      "catalogId": 8
+    },
+    {
+      "name": "Hồ Tuyền Lâm",
+      "proof": {
+        "nodeId": 13742577667,
+        "datasetTimestamp": "2026-10-28T02:48:20Z",
+        "highway": "tertiary",
+        "bindingVerified": false,
+        "nodeVersion": 1,
+        "nodeChangedAt": "2026-04-19T12:41:57Z",
+        "sharedNode": true,
+        "contextUrl": "https://visitlamdong.vn/vi/hotuyenlam",
+        "parkingWayVersion": 2,
+        "parkingWayId": 1501063491,
+        "roadWayVersion": 2,
+        "roadWayId": 1453405661
+      },
+      "draft": {
+        "validFrom": null,
+        "validTo": null,
+        "status": "unknown",
+        "longitude": 108.4394892,
+        "sourceCheckedAt": "2026-10-28T02:52:26.5513590Z",
+        "accessKey": "osm-node-13742577667-parking-candidate",
+        "walkMinutes": null,
+        "positionRole": "parking",
+        "label": "Ứng viên đường nối bãi đỗ khu vực Tuyền Lâm",
+        "sourceUrl": "https://www.openstreetmap.org/node/13742577667",
+        "kind": "parking",
+        "conditions": "Chưa xác nhận quyền ô tô tiếp cận, chiều đi và quan hệ bãi đỗ với địa điểm.",
+        "conditionState": "unknown",
+        "latitude": 11.9018423,
+        "entityId": "00000000-0000-0000-0000-000000000000",
+        "note": "Ứng viên đối chiếu, chưa xác nhận phục vụ địa điểm này. OSM node/13742577667 v1 thuộc biên way/1501063491 v2 và đường way/1453405661 v2; không phải tâm bãi đỗ. Mốc dữ liệu Overpass: 2026-10-28T02:48:20.0000000Z. Tags chưa xác nhận quyền ô tô, chiều vào/ra hoặc thời lượng đi bộ. Không có khoảng hiệu lực. Trang du lịch https://visitlamdong.vn/vi/hotuyenlam xác nhận bối cảnh địa danh, không xác nhận đúng nút đường này. © OpenStreetMap contributors.",
+        "mode": "unknown"
+      },
+      "catalogId": 9
+    }
+  ]
+}

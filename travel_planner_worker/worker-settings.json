@@ -1,0 +1,8 @@
+{
+  "KnowledgeGraph": {
+    "Workers": { "Enabled": true }
+  },
+  "Logging": {
+    "LogLevel": { "Default": "Information", "Microsoft.EntityFrameworkCore": "Warning", "System.Net.Http.HttpClient": "Warning" }
+  }
+}

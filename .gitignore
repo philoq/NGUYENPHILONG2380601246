@@ -1,0 +1,33 @@
+# --- .NET Core ---
+[Bb]in/
+[Oo]bj/
+appsettings.Development.json
+
+# --- Flutter ---
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+/travel_planner_app/android/maps.local.properties
+/travel_planner_api/wwwroot/uploads/
+/docs/evidence/**/*.log
+/docs/evidence/**/*.ics
+/docs/evidence/**/*.pdf
+
+# --- Next.js / Node ---
+node_modules/
+.next/
+.next-*/
+/tmp/
+/APIKEY.txt
+npm-debug.log
+yarn-error.log
+
+# --- OS / Khác ---
+.DS_Store
+.vscode/
+.vs/
+.idea/
+.tmp/
+/lịch trình/

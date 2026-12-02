@@ -1,0 +1,18 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {buildItineraryCalendar}=require('./load-planner-module.cjs')(path.join(__dirname,'../travel_planner_web/src/lib/itineraryCalendar.ts'));
+const saved=JSON.parse(fs.readFileSync(path.join(__dirname,'../tmp/shared-time-saved.json'),'utf8'));
+const calendar=buildItineraryCalendar(saved.title,saved.days,new Date('2026-11-24T00:00:00Z'),saved.aiPlanningContext).content;
+const text=calendar.replace(/\r\n[ \t]/g,'');
+const events=text.split('BEGIN:VEVENT').slice(1);
+assert.equal(events.length,saved.days.flatMap(d=>d.destinations).length);
+assert.equal((text.match(/DTEND:/g)||[]).length,events.length);
+const checkout=events.find(e=>e.includes('SUMMARY:Trả phòng\r\n'));
+assert.match(checkout,/DTSTART:20261125T020000Z/);
+assert.match(checkout,/DTEND:20261125T023000Z/);
+assert.ok(text.includes('SUMMARY:Di chuyển từ điểm đến'));
+assert.ok(text.includes('SUMMARY:Thu xếp hành lý'));
+assert.ok(text.includes('SUMMARY:Di chuyển ra điểm khởi hành'));
+assert.ok(text.includes('nha-trang-assumptions-v1'));
+assert.ok(!text.includes('NaN')&&!text.includes('undefined'));
+fs.writeFileSync(path.join(__dirname,'../tmp/shared-time-saved.ics'),calendar);
+console.log('Shared time Calendar: 9 checks passed; hotel logistics, ends and budget scope retained.');

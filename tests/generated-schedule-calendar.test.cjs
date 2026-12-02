@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {buildItineraryCalendar}=require('./load-planner-module.cjs')(path.join(__dirname,'../travel_planner_web/src/lib/itineraryCalendar.ts'));
+const fixture=JSON.parse(fs.readFileSync('tmp/generated-schedule-calendar-fixture.json','utf8'));
+const calendar=buildItineraryCalendar(fixture.title,fixture.days,new Date('2026-11-24T00:00:00Z'));
+const raw=calendar.content.replace(/\r\n /g,'');
+assert.equal(calendar.missingDuration,0);assert.equal(calendar.skipped,0);
+assert.equal((raw.match(/BEGIN:VEVENT/g)||[]).length,3);
+assert.equal((raw.match(/DTEND:/g)||[]).length,3);
+assert.ok(!raw.includes('Nhà thầu Núi'));
+assert.match(raw,/DTSTART:20261124T020000Z\r\nDTEND:20261124T030000Z/);
+assert.match(raw,/DTSTART:20261124T040000Z\r\nDTEND:20261124T050000Z/);
+console.log('Generated model -> repaired schedule -> database save -> ICS: three events retain end times; excluded suggestion absent.');
+const grounded=JSON.parse(fs.readFileSync('tmp/grounded-calendar-fixture.json','utf8'));
+const groundedRaw=buildItineraryCalendar(grounded.title,grounded.days).content.replace(/\r\n /g,'');
+assert.ok(groundedRaw.includes('Nguồn mô tả')&&groundedRaw.includes('dulichso.khanhhoa.gov.vn')&&groundedRaw.includes('Mandapa'));
+assert.ok(!groundedRaw.includes('hồ nước')&&!groundedRaw.includes('15 phút'));
+assert.ok(groundedRaw.includes('Thời gian di chuyển: Chưa xác định'));
+console.log('Grounded description and source retained in ICS; model scenery/travel guesses removed.');

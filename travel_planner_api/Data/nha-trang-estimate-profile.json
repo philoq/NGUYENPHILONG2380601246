@@ -1,0 +1,23 @@
+{
+  "version": "nha-trang-assumptions-v1",
+  "prices": {
+    "breakfast": [40000, 80000],
+    "lunch": [70000, 150000],
+    "dinner": [120000, 350000],
+    "cafe": [40000, 100000],
+    "attraction": [30000, 80000],
+    "outdoor": [0, 30000],
+    "religious": [0, 50000]
+  },
+  "taxiPerKm": [15500, 20000],
+  "taxiMinimum": [30000, 40000],
+  "motorbikePerDay": [120000, 200000],
+  "fuelPerKm": [700, 1200],
+  "distanceFactors": [1.2, 1.6],
+  "speedKph": [15, 30],
+  "maxStraightKm": 30,
+  "taxiCapacity": 4,
+  "motorbikeCapacity": 2,
+  "bufferMinutes": 10,
+  "taxiReference": "https://www.greensm.com/vn-vi/news/taxi-nha-trang"
+}

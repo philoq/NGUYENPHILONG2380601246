@@ -1,0 +1,18 @@
+{
+  "reviewedOn": "2026-10-17",
+  "source": "https://vietnam.travel/things-to-do/8-things-to-do-in-dalat",
+  "verificationScope": "Tên và sự hiện diện trong hướng dẫn du lịch. Nhóm khu vực, thời lượng và tiền dự trù là giả định lập kế hoạch, không phải dữ liệu vận hành đã xác minh.",
+  "places": [
+    {"id":"xuan-huong","name":"Hồ Xuân Hương","area":"Trung tâm Đà Lạt","cluster":"center","category":"nature","minutes":60,"activity":"Đi dạo ven hồ, nghỉ ngắm cảnh.","advice":"Nếu mưa, nên rút ngắn hoạt động ngoài trời."},
+    {"id":"market","name":"Chợ Đà Lạt","area":"Trung tâm Đà Lạt","cluster":"center","category":"food","minutes":60,"activity":"Khám phá các gian hàng nông sản.","advice":"Nên hỏi giá trước khi mua và giữ đồ cá nhân."},
+    {"id":"linh-son","name":"Chùa Linh Sơn","area":"Đà Lạt","cluster":"center","category":"culture","minutes":60,"activity":"Tham quan không gian chùa.","advice":"Nên mặc trang phục kín đáo và giữ yên lặng."},
+    {"id":"domaine","name":"Nhà thờ Domaine de Marie","area":"Đà Lạt","cluster":"center","category":"culture","minutes":60,"activity":"Tìm hiểu kiến trúc nhà thờ.","advice":"Cần kiểm tra thời gian đón khách, tránh làm ảnh hưởng sinh hoạt tôn giáo."},
+    {"id":"cafe-tung","name":"Café Tùng","area":"Đà Lạt","cluster":"center","category":"food","minutes":60,"activity":"Nghỉ uống cà phê.","advice":"Cần kiểm tra giờ mở cửa và thực đơn trước khi đến."},
+    {"id":"la-viet","name":"La Viet Coffee","area":"Đà Lạt","cluster":"center","category":"food","minutes":60,"activity":"Trải nghiệm cà phê địa phương.","advice":"Cần xác nhận địa chỉ cơ sở và giờ phục vụ trước khi đi."},
+    {"id":"datanla","name":"Thác Datanla","area":"Khu vực phía nam Đà Lạt","cluster":"south","category":"nature","minutes":120,"activity":"Tham quan cảnh quan thác.","advice":"Nên mang giày chống trượt; nếu mưa lớn, cần kiểm tra tình trạng hoạt động trước khi đi."},
+    {"id":"truc-lam","name":"Thiền viện Trúc Lâm","area":"Khu vực Tuyền Lâm, Đà Lạt","cluster":"south","category":"culture","minutes":60,"activity":"Tham quan khu vực dành cho khách.","advice":"Nên mặc trang phục kín đáo, tuân thủ khu vực được phép tham quan."},
+    {"id":"tuyen-lam","name":"Hồ Tuyền Lâm","area":"Khu vực phía nam Đà Lạt","cluster":"south","category":"nature","minutes":90,"activity":"Ngắm hồ và nghỉ ngoài trời.","advice":"Nếu mưa, nên chuẩn bị áo mưa; không tự xuống nước ở nơi chưa xác định an toàn."},
+    {"id":"linh-phuoc","name":"Chùa Linh Phước","area":"Trại Mát, Đà Lạt","cluster":"east","category":"culture","minutes":90,"activity":"Tham quan kiến trúc trang trí của chùa.","advice":"Nên kiểm tra giờ đón khách và mặc trang phục phù hợp."},
+    {"id":"station","name":"Ga Đà Lạt","area":"Đà Lạt","cluster":"east","category":"culture","minutes":60,"activity":"Tham quan kiến trúc nhà ga; không mặc định bao gồm chuyến tàu.","advice":"Nếu muốn đi tàu, cần kiểm tra lịch chạy và đặt vé riêng." ,"source":"https://vietnam.travel/places-to-go/south-central-coast-central-highlands/dalat"}
+  ]
+}

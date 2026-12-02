@@ -1,0 +1,86 @@
+{
+  "city": "Đà Nẵng",
+  "cityKey": "danang",
+  "checkedAt": "2026-11-16T09:00:00+07:00",
+  "places": [
+    {
+      "key": "danang-fine-arts-museum",
+      "name": "Bảo tàng Mỹ thuật Đà Nẵng",
+      "catalogId": null,
+      "entranceAddress": null,
+      "latitude": null,
+      "longitude": null,
+      "reportedHours": {
+        "startMinute": 480,
+        "endMinute": 1020,
+        "scopeNote": "Giờ tham quan hằng ngày trên trang đơn vị vận hành. Bản xem trước chưa xác nhận ngoại lệ ngày đi."
+      },
+      "observations": [
+        {
+          "field": "site_address",
+          "state": "source_reported",
+          "value": "78 Lê Duẩn, phường Hải Châu, Đà Nẵng",
+          "sourceUrl": "https://www.baotangdanang.vn/gioi-thieu-ve-bao-tang-my-thuat-da-nang",
+          "locator": "Phần thông tin địa chỉ sau nội dung giới thiệu"
+        },
+        {
+          "field": "visiting_hours",
+          "state": "reference_only",
+          "value": "08:00–17:00 hằng ngày",
+          "sourceUrl": "https://www.baotangdanang.vn/gioi-thieu-ve-bao-tang-my-thuat-da-nang",
+          "locator": "Giờ mở cửa"
+        },
+        {
+          "field": "guided_service_hours",
+          "state": "reference_only",
+          "value": "08:00–11:00 và 14:00–16:30",
+          "sourceUrl": "https://www.baotangdanang.vn/gioi-thieu-ve-bao-tang-my-thuat-da-nang",
+          "locator": "Giờ cung cấp thông tin và thuyết minh"
+        }
+      ]
+    },
+    {
+      "key": "danang-museum-main",
+      "name": "Bảo tàng Đà Nẵng · Cơ sở 1",
+      "catalogId": null,
+      "entranceAddress": "31 Trần Phú, phường Hải Châu, Đà Nẵng",
+      "latitude": null,
+      "longitude": null,
+      "reportedHours": {
+        "startMinute": 480,
+        "endMinute": 1020,
+        "scopeNote": "Giờ tham quan hằng ngày trên trang cơ sở 1 hiện hành. Thông báo khai trương năm 2025 ghi giờ chia ca. Chưa xác nhận giờ nhận khách cuối hoặc ngoại lệ ngày đi."
+      },
+      "observations": [
+        {
+          "field": "site_address",
+          "state": "source_reported",
+          "value": "42–44 Bạch Đằng và 31 Trần Phú, Hải Châu, Đà Nẵng",
+          "sourceUrl": "https://danangfantasticity.com/en/discovery/the-da-nang-museum",
+          "locator": "Address / thông tin địa chỉ khuôn viên"
+        },
+        {
+          "field": "visitor_entrance",
+          "state": "source_reported",
+          "value": "31 Trần Phú, phường Hải Châu, Đà Nẵng",
+          "sourceUrl": "https://danangfantasticity.com/en/discovery/the-da-nang-museum",
+          "locator": "Cổng đón khách"
+        },
+        {
+          "field": "visiting_hours",
+          "state": "reference_only",
+          "value": "08:00–17:00 hằng ngày",
+          "sourceUrl": "https://baotangdanang.vn/bao-tang-da-nang-1",
+          "locator": "Thông tin giờ mở cửa của cơ sở 1"
+        },
+        {
+          "field": "opening_notice_hours",
+          "state": "historical_conflict",
+          "value": "Thông báo 29/03/2025 cho đợt mở cửa từ 01/04/2025: thứ Ba–thứ Bảy, 08:00–11:30 và 14:00–17:00; giờ nhận cuối cũ là 11:00 và 16:30.",
+          "sourceUrl": "https://baotangdanang.vn/thong-bao-don-khach-tham-quan-tai-bao-tang-da-nang",
+          "locator": "Thông báo đón khách, thời gian mở cửa và ngưng nhận khách"
+        }
+      ]
+    }
+  ]
+}
